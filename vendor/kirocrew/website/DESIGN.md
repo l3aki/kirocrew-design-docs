@@ -312,13 +312,15 @@ Kiro Crew is a dashboard for people who run coding agents all day. The design go
 - **Small, dense type.** Body is 14px, labels and buttons are 13px, captions 12px. Nothing is below 10px (see [Typography](#typography)).
 - **Floating chrome.** The rail and the Sessions sidebar are separate rounded cards (16px radius) with an 8px margin to the window edge, not full-height strips.
 - **Twenty-one themes, two modes each.** The default theme is Kiro. Components read CSS variables, so a theme or mode change never touches a component.
-- **Show, don't describe.** Screens carry as little prose as the user can act without ([UI copy](#ui-copy-show-dont-describe)).
+- **Show, don't describe.** Screens carry as little prose as the user can act without ([frontend-conventions § UI copy](docs/frontend-conventions.md#ui-copy-show-dont-describe)).
 
-Source of truth in code: `src/styles/design-tokens.css` (shared tokens), `src/styles/theme-palettes.css` (every theme), `src/tailwind-theme.css` (Tailwind mapping), `src/components/ui.tsx` and `src/kirocrew-ui/index.ts` (shared components). This file describes them; if the two disagree, the code wins and this file is the bug.
+Source of truth in code: `src/styles/design-tokens.css` (shared tokens), `src/styles/theme-palettes.css` (every theme), `src/tailwind-theme.css` (Tailwind mapping), `src/components/ui.tsx` and `src/kirocrew-ui/index.ts` (shared components). This file describes them and names, in each section, the file its values come from. If this file and the code disagree, the code wins and this file is the bug. The rules for changing them are not repeated here: see [Do's and Don'ts](#dos-and-donts).
 
 ## Colors
 
-Values below are the default **Kiro** theme. Every token has a Dark and a Light value in each of the 21 themes (see `theme-palettes.css`); ten of them are mirrored in Figma: Kiro, Emerald, Monokai, Amber, Dracula, Nord, Catppuccin, Tokyo Night, Gruvbox, Nu Disco. Use the token, never the hex.
+Values below are the default **Kiro** theme, light and dark. Every token has a Dark and a Light value in each of the 21 themes, defined in `src/styles/theme-palettes.css`: Emerald (the plain `dark` and `light` palette), Monokai, Solarized, Amber, Dracula, Nord, Rosé Pine, Catppuccin, Tokyo Night, Gruvbox, Ice, AMOLED, Kiro, IntelliJ, High Contrast, Everforest, AMOLED Midnight, AMOLED Grey Calm, Nu Disco, Amethyst OLED and Color-blind safe. The other palettes are not copied here; read them in that file. Components read these tokens rather than a hex ([theming-contract](docs/theming-contract.md)).
+
+Source: `src/styles/theme-palettes.css` (the `[data-theme="kiro-light"]` and `[data-theme="kiro-dark"]` blocks), `src/styles/design-tokens.css` (derived tokens), `src/tailwind-theme.css` (Tailwind names).
 
 ### Surfaces
 | Token | Light | Dark | Use |
@@ -360,8 +362,7 @@ Derived tokens (computed from the above, set by no theme): `--danger-ink`, `--da
 
 ## Typography
 
-- **UI face:** Space Grotesk. **Code face:** JetBrains Mono. Both come through `--font-body` and `--mono`; a theme pack may replace them, so never write a family name in a component.
-- Space Grotesk has no Semi Bold: `font-semibold` renders as Bold in Figma.
+- **UI face:** Space Grotesk. **Code face:** JetBrains Mono. Both come through `--font-body` and `--mono`; a theme pack may replace them, so components do not name a family.
 
 | Token | Size / line | Weight | Use |
 |---|---|---|---|
@@ -377,9 +378,13 @@ Derived tokens (computed from the above, set by no theme): `--danger-ink`, `--da
 | `micro` | 10 / 14 | 500 | The smallest permitted text |
 | `mono` | 13 / 20 | 400 | Code blocks |
 
-**Rules:** no `text-xs` (use `text-[13px]`), no text below 10px (minimum readable is 11px), no `text-[9px]` or smaller. Details: [frontend-conventions § Typography scale](docs/frontend-conventions.md#typography-scale).
+The sizes match [frontend-conventions § Typography scale](docs/frontend-conventions.md#typography-scale), which also holds the rules for using them.
+
+Source: `src/styles/design-tokens.css` (`--font-body`, `--mono`, `--script-fallbacks`), `src/styles/font-faces.css` (the faces), `src/tailwind-theme.css` (`--text-*`), and the `text-[…]` classes in `src/components/ui.tsx`.
 
 ## Layout
+
+Source: the file named beside each value below; spacing and breakpoints are in `src/tailwind-theme.css` (`--spacing`, `--breakpoint-*`).
 
 ### Shell geometry
 | Part | Size | Notes |
@@ -412,6 +417,8 @@ A page is a vertical stack on the canvas: page header (title 24px, one-line subt
 
 ## Elevation & Depth
 
+Source: `src/styles/design-tokens.css` and `src/styles/theme-palettes.css` (`--shadow-*`), `src/styles/liquid-glass.css`, `src/components/ui.tsx`.
+
 | Level | Treatment | Use |
 |---|---|---|
 | 0 | No shadow, no border | Text on the canvas |
@@ -426,11 +433,13 @@ The composer and the search chip use Liquid Glass (`src/components/Glass.tsx`): 
 
 ## Shapes
 
+Source: `src/styles/design-tokens.css` (`--radius-*`), `src/tailwind-theme.css` (`--radius`), the `rounded-*` classes in `src/components/ui.tsx`.
+
 `rounded` 4px (tags), `rounded-md` 8px (buttons, inputs, rows, chips), `rounded-lg` 12px (cards, search chip, composer buttons), `rounded-xl` 16px (rail, sidebar, composer, the grouped Settings box), 24px (large panels), `rounded-full` (badges, send button, avatars). In code `--radius-sm/md/lg/xl` are 6/8/12/16px.
 
 ## Components
 
-Compose from `src/components/ui.tsx`. Apps import the same set through `src/kirocrew-ui/index.ts` (`@kirocrew/app-sdk/ui`). Never hand-roll what it already provides.
+The shared components live in `src/components/ui.tsx`. Apps import the same set through `src/kirocrew-ui/index.ts` (`@kirocrew/app-sdk/ui`). Rules for using them: [frontend-conventions § Shared components](docs/frontend-conventions.md#shared-components).
 
 - **Buttons:** `<Btn>` (default, `primary`, `danger`), `<SendBtn>`, `<IconButton>` / `<IconButtonGroup>`.
 - **Cards and headers:** `<Card>`, `<CardTitle>`, `<StatCard>`, `<PageHeader>`, `<PanelSectionHeader>`, `<EmptyState>`.
@@ -447,36 +456,17 @@ States every control defines: default, hover, focus-visible, active/pressed, dis
 
 ## Do's and Don'ts
 
-These are the rules that were in `AGENTS.md`. Each is enforced by a test, by `AUTOSDE.yaml`, or by review.
+The rules for building a screen are not repeated in this file. They live where the checks that cite them can find them:
 
-### Do
-- **Use design tokens for every colour:** `var(--bg)`, `var(--text)`, and the Tailwind names that map to them. Details: [theming-contract](docs/theming-contract.md) and [frontend-conventions § Styling](docs/frontend-conventions.md#styling).
-- **Use `lucide-react` for icons.** Use `className="lucide-inline"` when a glyph sits inline with text. Size props are valid for standalone glyphs. Brand marks are the one exception: render the brand's official SVG as an image or `BrandGlyph`. Enforced by `AUTOSDE.yaml` (`use-lucide-icons`, `no-emoji-as-icons`); scope: [the 2026-11-18 emoji decision](../docs/decisions/2026-11-18-emoji-are-replaced-only-in-the-web-ui.md).
-- **Render every error shown to the user through `ErrorNotice`.** `src/test/errorNoticeRatchet.test.ts` fails a hand-written `text-danger` line. Turn on `askAgent` wherever the hand-off cannot lose anything. Next to an unsaved draft, leave it off and name that draft in a `{/* No hand-off: … */}` comment. Inside a Radix menu, leave it off and render a sibling `ErrorNoticeMenuItem`; its `describedBy` must point to the passive notice's `id`, so the hand-off is a real menu focus stop rather than a nested button. When the agent the hand-off would open cannot run (its own credential or backend is what failed), pass `noHandoffReason="…"` instead: a reason for the reviewer, never rendered. `AUTOSDE.yaml` (`errors-use-error-notice`) checks the rest.
-- **Animate with Framer Motion.**
-- **Keep a persistent element one element** when it changes form or place. When a user action or a state flip minimizes, collapses, relocates or replaces something the user already has on screen, animate that one element between the two states (`layoutId` / `layout`, a landing spot the eye can follow, text that stays continuous, restore as the reverse). `prefers-reduced-motion` drops the motion, not the continuity. Loading, empty and error to content transitions are not this rule. Evidence for such a change is a recording, not a screenshot. Gated by the UX Review lane (lens 13).
-- **Use `<Clickable>`** instead of `<div onClick>`, **`<Btn>` / `<SendBtn>`** instead of a raw `<button>` (`src/test/rawButtonRatchet.test.ts`), give **every icon-only button an `aria-label`**, announce streaming regions with `aria-live`, and honor the modal focus-trap contract. Full list: [frontend-conventions § Accessibility](docs/frontend-conventions.md#accessibility).
-- **Use `PanelSectionHeader`** for a panel section header (`src/test/panelSectionHeaderRatchet.test.ts`).
-- **Show, don't describe** ([below](#ui-copy-show-dont-describe)).
+- [`AGENTS.md`](AGENTS.md): what to read before touching an area, and the rules every change follows.
+- [theming-contract](docs/theming-contract.md): themes, tokens, stable class hooks.
+- [frontend-conventions](docs/frontend-conventions.md): shared components, accessibility, styling, animation, UI copy and the typography scale.
 
-### Don't
-- Don't write a hex, `rgb()` or a family name in a component.
-- Don't use an emoji or a hand-rolled SVG as an icon.
-- Don't hard swap two components for one persistent element (`flag ? <Chip/> : <Card/>`): the user reads it as "that vanished and something else appeared", and no label repairs it. A hard swap with no stated reason is a BLOCK in review.
-- Don't use `text-xs` or any text below 10px.
-- Don't hand-roll a panel section header, a raw `<button>` or a `<div onClick>`.
-- Don't add a second accent colour or use the accent as a section background.
-
-### UI copy: show, don't describe
-A line of copy stays on the screen only if a user would make a real mistake without it.
-- Do not add a subtitle that restates its heading or lists the controls below it, or a paragraph of explanation under a toggle.
-- Do not add a line that repeats the control's state or describes internals.
-- Optional detail goes into the row's `hint` (an `InfoTip`).
-- Stay visible: an error and its fix, a cost, a restart, a lock, data that leaves the machine, an action that cannot be undone, and copy that a decision in `../docs/decisions/` pins.
-- Ask the questions in [frontend-conventions § UI copy](docs/frontend-conventions.md#ui-copy-show-dont-describe) for every string you add. `src/i18n/uiCopyLength.test.ts` refuses a new English value over 40 words; the blocking `AUTOSDE.yaml` rule `ui-copy-shows-not-describes` and the UX Review lane (lens 2) check the rest.
-- Every user-facing string goes through the i18n catalog ([i18n-catalog](docs/i18n-catalog.md)).
+For the visual shape of a screen, see Overview ("Key characteristics") and the sections above.
 
 ## Responsive Behavior
+
+Source: `website/docs/narrow-viewport.md` and the breakpoints in `src/tailwind-theme.css`.
 
 | Name | Width | Change |
 |---|---|---|
@@ -485,47 +475,10 @@ A line of copy stays on the screen only if a user would make a real mistake with
 
 Touch targets are at least 24px (WCAG 2.5.8). Gutters, page zoom and touch gestures: [narrow-viewport](docs/narrow-viewport.md).
 
-## Design source (Figma)
+## Design source
 
-The design system is mirrored in Figma: [Kiro Crew Design System](https://www.figma.com/design/A5PtNx7iW2uPYLUNMMtOza/KiroCrew-Design-System). The code stays the source of truth; the file is rebuilt from it, never the other way round.
-
-**Pages:** `00 Cover`, `01 Foundations` (tokens), `02 Components` (every real component), `03 Sessions` (the Sessions page: chat, steps, menus, running state, dark), `04 Linear Kanban` (a sample app built from the system), `99 Doc components` (helpers that draw the documentation, never real components).
-
-**Variables:** `Color` (two modes: Light, Dark; semantic tokens alias the Theme collection), `Theme` (one mode per theme, each holding its Dark and Light values), `Spacing`, `Radius`, `Size` (heights, widths, icon sizes, opacities, shell geometry).
-
-**Naming:** a component is named as in code (`Nav item`, `Session row`, `Composer`); variants use `State=Default|Hover|Active|Disabled`; icons are `Icon/<lucide-name>`, brand marks `Brand/<name>`. A component's description holds the classes it is built from.
-
-**Rules for anyone editing the file**
-- **Every design is the code, 1-1. Nothing is drawn from observation.** Each size, padding, gap, radius, colour, font size, line height, icon, text string and state comes from the source: the class names in the component, the tokens in `src/styles/`, the constants beside them, and the i18n catalog for every string. Read the component before you draw it and write its source file into the Figma component's description. A screenshot is only a check that the drawing is complete; never measure one (it may be at another page zoom). If a value is not in the code, ask before drawing it.
-- **Every number comes from a variable:** padding, gap, radius, stroke weight, width and height, font size, line height, opacity. Bind it to a variable; if no variable fits, add one or ask, never type a raw value.
-- **Colour comes from the `Color` collection**, by alias. Icons take their colour from their own vector paint, overridden per state.
-- **Never use a mask.** No alpha mask plus a tint rectangle, no mask groups.
-- **A background is the container frame's own fill** with its stroke, radius and effects on the same frame. Never add a separate rectangle behind content to draw a background.
-- **Keep components flat:** no wrapper frame or group that adds nothing.
-- **Use text styles and effect styles** for type and shadow; do not set them by hand.
-- **Components first:** anything that repeats is a component. Build a new state or variant at component level and show it on one example screen only.
-- **The Components page holds real components only.** A helper made to draw documentation goes on `99 Doc components`. Sample text is generic, not taken from another project.
-- **Prefer what exists:** look in `02 Components` for the component that does the job (an icon-only button is `Icon button`, not a text button with its label deleted) before building one.
-- **Use brand icons from the brand's own SVG** and Lucide for everything else.
-- **Check light and dark, and the default theme first.** Light is the file's default mode.
-- **Colour scales use 50-900 in steps of 100.** No half steps.
-
-## Iteration Guide
-
-1. Read the row for the area you touch in [AGENTS.md](AGENTS.md), then this file.
-2. Find the shared component in `src/components/ui.tsx` before writing markup; add a variant instead of a near copy.
-3. Style with tokens only; test in Kiro Light, Kiro Dark and one other theme.
-4. Check keyboard focus, `aria-label` on icon buttons, and the narrow layout.
-5. Cut every line of copy a user could act without.
-6. When you change a token, a component or a shell dimension, update this file and the Figma file in the same change.
-
-## Known Gaps
-
-- Only ten of the 21 shipped themes are mirrored in Figma; the rest exist as CSS only.
-- The Figma file has no frame for the Logs, System, Developer, Webhooks and Telemetry pages yet.
-- Liquid Glass blur cannot be drawn exactly in Figma; glass surfaces use a flat fill and a soft shadow there.
-- Space Grotesk has no Semi Bold in Figma, so `font-semibold` is drawn Bold.
-- The rail's account row shows the account avatar in code and a settings glyph in Figma.
+- **Figma:** the design system is mirrored in the community file [Kiro Crew Design System](https://www.figma.com/community/file/1715709999151605414/kirocrew-design-system). The code stays the source of truth; the file is rebuilt from it.
+- **Documentation site:** [kirocrew.bakikaradeniz.com](https://kirocrew.bakikaradeniz.com) renders the tokens, all 21 themes and the shared components from the same source files, and compares this file with the code on every build.
 
 ## Related documents
 

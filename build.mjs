@@ -49,9 +49,7 @@ const nav = [
     group: 'Guidelines',
     items: [
       { title: "Do's and don'ts", url: '/guidelines/dos-and-donts/' },
-      { title: 'UI copy', url: '/guidelines/ui-copy/' },
-      { title: 'Working with the system', url: '/guidelines/iteration/' },
-      { title: 'Figma file', url: '/figma/' },
+      { title: 'Design source', url: '/figma/' },
     ],
   },
   { group: 'Reference docs', items: docs.filter((d) => d.slug !== 'README').map((d) => ({ title: docTitle(d), url: `/docs/${d.slug}/` })) },
@@ -135,12 +133,8 @@ for (const c of comps) {
 }
 
 /* ── guidelines ── */
-const dd = sections["Do's and Don'ts"]
-const uiCopyIdx = dd.indexOf('### UI copy: show, don')
-write('/guidelines/dos-and-donts/', { title: "Do's and don'ts", section: 'Guidelines', description: 'Rules that are enforced by a test, by AUTOSDE.yaml, or by review.', body: mdo(dd.slice(0, uiCopyIdx), 'DESIGN.md', 2) })
-write('/guidelines/ui-copy/', { title: 'UI copy: show, don\'t describe', section: 'Guidelines', description: 'A line of copy stays on the screen only if a user would make a real mistake without it.', body: mdo(dd.slice(uiCopyIdx).replace(/^### UI copy: show, don't describe\n/, ''), 'DESIGN.md', 2) })
-write('/guidelines/iteration/', { title: 'Working with the system', section: 'Guidelines', description: 'How to change a screen without breaking the design system.', body: h2('Iteration guide') + mdo(sections['Iteration Guide']) + h2('Known gaps') + mdo(sections['Known Gaps']) + h2('Related documents') + mdo(sections['Related documents']) })
-write('/figma/', { title: 'Figma file', section: 'Guidelines', description: 'The Figma mirror of this system and the rules for editing it.', body: mdo(sections['Design source (Figma)'], 'DESIGN.md', 2) })
+write('/guidelines/dos-and-donts/', { title: "Do's and don'ts", section: 'Guidelines', description: 'Where the rules for building a screen live.', body: mdo(sections["Do's and Don'ts"], 'DESIGN.md', 2) + h2('Related documents') + mdo(sections['Related documents']) })
+write('/figma/', { title: 'Design source', section: 'Guidelines', description: 'The Figma mirror of this system and this documentation site.', body: mdo(sections['Design source'], 'DESIGN.md', 2) })
 
 /* ── repo docs ── */
 for (const d of docs) {
