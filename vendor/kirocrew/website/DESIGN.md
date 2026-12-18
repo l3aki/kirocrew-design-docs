@@ -18,7 +18,7 @@ colors:
   primary: "#8e48ff"
   on-primary: "#ffffff"
   primary-hover: "#7a35e0"
-  primary-subtle: "#f1e9ff"
+  primary-subtle: "#f1e9ff" # code: --accent-subtle is rgba(142,72,255,.12); this is that fill flattened on the white canvas
   ok: "#008543"
   warn: "#a38a00"
   danger: "#d92544"
@@ -160,8 +160,8 @@ components:
     backgroundColor: "{colors.card}"
     textColor: "{colors.text}"
     typography: "{typography.body}"
-    rounded: "{rounded.xl}"
-    padding: 16px
+    rounded: "{rounded.lg}"
+    padding: 20px
   rail-card:
     backgroundColor: "{colors.bg-elevated}"
     textColor: "{colors.muted}"
@@ -261,8 +261,8 @@ components:
     backgroundColor: "{colors.dark-card}"
     textColor: "{colors.dark-text-strong}"
     typography: "{typography.body}"
-    rounded: "{rounded.xl}"
-    padding: 16px
+    rounded: "{rounded.lg}"
+    padding: 20px
   rail-card-dark:
     backgroundColor: "{colors.dark-bg-elevated}"
     textColor: "{colors.dark-muted}"
@@ -426,7 +426,7 @@ The composer and the search chip use Liquid Glass (`src/components/Glass.tsx`): 
 
 ## Shapes
 
-`rounded` 4px (tags), `rounded-md` 8px (buttons, inputs, rows, chips), `rounded-lg` 12px (search chip, composer buttons), `rounded-xl` 16px (cards, rail, sidebar, composer), 24px (large panels), `rounded-full` (badges, send button, avatars). In code `--radius-sm/md/lg/xl` are 6/8/12/16px.
+`rounded` 4px (tags), `rounded-md` 8px (buttons, inputs, rows, chips), `rounded-lg` 12px (cards, search chip, composer buttons), `rounded-xl` 16px (rail, sidebar, composer, the grouped Settings box), 24px (large panels), `rounded-full` (badges, send button, avatars). In code `--radius-sm/md/lg/xl` are 6/8/12/16px.
 
 ## Components
 

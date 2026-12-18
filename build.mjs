@@ -162,7 +162,17 @@ for (const d of docs) {
     const tok = map[key]
     if (!tok) continue
     const code_ = (dark ? D : L)[tok]
-    const same = code_ && code_.toLowerCase() === String(v).toLowerCase()
+    // A translucent code value is compared as the opaque fill it makes on the canvas (--bg of the same mode).
+    const flat = (val, bg) => {
+      const m = String(val).match(/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/)
+      const b = String(bg).match(/^#([0-9a-f]{6})$/i)
+      if (!m || !b) return null
+      const a = parseFloat(m[4])
+      const ch = [m[1], m[2], m[3]].map((c, i) => Math.round(+c * a + parseInt(b[1].slice(i * 2, i * 2 + 2), 16) * (1 - a)))
+      return '#' + ch.map((c) => c.toString(16).padStart(2, '0')).join('')
+    }
+    const flattened = code_ && flat(code_, (dark ? D : L)['--bg'])
+    const same = code_ && (code_.toLowerCase() === String(v).toLowerCase() || (flattened && flattened === String(v).toLowerCase()))
     same ? ok++ : bad++
     if (!same) rows.push([code(k), valueCell(String(v)), code(tok), valueCell(code_), '<span class="text-danger-text">differs</span>'])
   }
@@ -177,11 +187,12 @@ for (const d of docs) {
   }
   // Component radius claims against the class strings in ui.tsx.
   const ui = sourceText('src/components/ui.tsx')
+  const claimed = (k) => String(front.components[k].rounded).replace(/[{}]/g, '').replace('rounded.', '')
   const claims = [
-    ['card', 'xl', /border border-border bg-card (rounded-[a-z0-9]+)/, 'Card (framed)'],
-    ['button-default', 'md', /busy-cue inline-flex[^`]*?(rounded-[a-z0-9]+) border/, 'Btn'],
-    ['input', 'md', /FIELD_CLASS = '[^']*?(rounded-[a-z0-9]+)/, 'Input'],
-    ['badge', 'full', /inline-flex items-center gap-1 px-2 py-\[2px\] (rounded-[a-z0-9]+)/, 'Badge'],
+    ['card', claimed('card'), /border border-border bg-card (rounded-[a-z0-9]+)/, 'Card (framed)'],
+    ['button-default', claimed('button-default'), /busy-cue inline-flex[^`]*?(rounded-[a-z0-9]+) border/, 'Btn'],
+    ['input', claimed('input'), /FIELD_CLASS = '[^']*?(rounded-[a-z0-9]+)/, 'Input'],
+    ['badge', claimed('badge'), /inline-flex items-center gap-1 px-2 py-\[2px\] (rounded-[a-z0-9]+)/, 'Badge'],
   ]
   const claimRows = claims.map(([k, exp, re, label]) => {
     const got = ui.match(re)?.[1]?.replace('rounded-', '') ?? 'not found'
@@ -203,7 +214,7 @@ for (const d of docs) {
   body += `<ol class="mb-4 pl-5 list-decimal flex flex-col gap-1.5 leading-6"><li><code class="font-mono text-[0.92em]">npm run sync</code> copies the design source files (CSS, DESIGN.md, docs, component sources, stories) from a KiroCrew checkout into <code class="font-mono text-[0.92em]">vendor/kirocrew/</code>.</li><li><code class="font-mono text-[0.92em]">npm run build</code> parses those files: theme palettes, tokens, the Tailwind bridge, DESIGN.md, docs and component sources. It renders pages, then compiles the app's own stylesheet over them with Tailwind.</li><li><code class="font-mono text-[0.92em]">npm run verify</code> fails when a component example uses a CSS class that is not in the source.</li></ol>`
   body += p(`Components are written as static markup in ${code('content/components/')}. The markup is the DOM the real component renders, and the app's real stylesheet styles it. Hover, focus and animation states cannot be shown on a static page, so they are listed from the classes instead.`)
   body += h2('DESIGN.md compared with the code')
-  body += p(`Run on every build. ${ok} values match, ${bad} differ. The code is the source of truth, so a row here means <code class="font-mono text-[0.92em]">DESIGN.md</code> needs a fix, not the code. Typography, spacing and shell sizes cannot be checked this way and are not listed.`)
+  body += p(`Run on every build. ${ok} values match, ${bad} differ. The code is the source of truth, so a row here means <code class="font-mono text-[0.92em]">DESIGN.md</code> needs a fix, not the code. A translucent code value is compared as the opaque fill it makes on the canvas. Typography, spacing and shell sizes cannot be checked this way and are not listed.`)
   body += h3('Color values')
   body += rows.length ? table(['DESIGN.md key', 'DESIGN.md', 'CSS variable', 'Code (Kiro)', ''], rows) : p('All checked color values match.')
   body += h3('Radius scale')
