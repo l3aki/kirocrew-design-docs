@@ -1,0 +1,55 @@
+{
+  "name": "SettingsCard",
+  "slug": "settings-card",
+  "category": "Settings",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/settings.tsx",
+    "src/index.css",
+    "src/components/ui.tsx",
+    "src/components/ui/select.tsx"
+  ],
+  "symbol": "SettingsCard",
+  "summary": "The group box every Settings group draws: one rounded, bordered card whose direct children are its rows, each padded, with a hairline between rows.",
+  "props": [
+    {
+      "name": "index",
+      "type": "number",
+      "default": "undefined",
+      "description": "Ordinal of this card within its panel (0-based). Maps onto the shared entrance-stagger ladder: the card's animate-rise entrance is delayed by index * SETTINGS_CARD_STAGGER_MS (60 ms). Omit, or pass 0, for the first card. Purely presentational."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "The rows."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "mb-2 animate-rise max-w-[720px] outer, with the data-settings-box group box inside."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "A row that renders nothing leaves no DOM node, so it draws no padding and no hairline; empty:hidden hides an empty box. [src/components/settings.tsx]",
+    "The hairline selects every row but the first as :not(:first-child) inside :where(), never as a * + * sibling combinator: that gives the browser no class to key on, so any node inserted anywhere restyles the whole subtree after it. :where() keeps the specificity of a single class. [src/components/settings.tsx]",
+    "A card nested inside a row loses its own bottom gap ([&_[data-settings-card]]:mb-0), so a card-shaped row sits flush like the others. [src/components/settings.tsx]",
+    "A link or button that is itself a row spans the box edge to edge, so its focus ring is drawn inside it (outline-offset-[-2px]), where overflow-hidden cannot cut it. [src/components/settings.tsx]",
+    "data-settings-card is a stable, nonvisual crop anchor for the capture scripts; data-settings-box lets a caller test for an empty box with :empty. [src/components/settings.tsx]",
+    "Under prefers-reduced-motion the delay is zeroed by the .animate-rise rule in index.css, because backwards fill would otherwise hold the card invisible for its whole delay. [src/components/settings.tsx]"
+  ],
+  "accessibility": [
+    "The card is presentational markup; it adds no role or ARIA attribute."
+  ],
+  "related": [
+    "settings-section",
+    "settings-toggle",
+    "settings-input",
+    "settings-select",
+    "card"
+  ]
+}

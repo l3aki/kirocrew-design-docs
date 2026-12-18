@@ -1,0 +1,49 @@
+{
+  "name": "Label",
+  "slug": "label",
+  "category": "Forms",
+  "import": "src/components/ui/label",
+  "sources": [
+    "src/components/ui/label.tsx",
+    "src/components/ui/form.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Label",
+  "summary": "shadcn/ui Label (new-york) on this theme's tokens: a Radix Label root with the 13px medium muted caption style.",
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "description": "Merged after the label classes with cn."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> & VariantProps<typeof labelVariants>",
+      "default": "",
+      "description": "Every Radix Label attribute, such as htmlFor. The ref is forwarded to the label element."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "block text-[13px] font-medium leading-none text-muted. labelVariants takes no variants."
+    }
+  ],
+  "states": [
+    "default",
+    "peer-disabled"
+  ],
+  "rules": [
+    "The caption dims with a disabled peer control: peer-disabled:cursor-not-allowed and peer-disabled:opacity-70, which apply when the label follows a sibling carrying the peer class. [src/components/ui/label.tsx]",
+    "Because className is merged with tailwind-merge, a later colour replaces text-muted; FormLabel relies on that for text-danger. [src/components/ui/form.tsx]"
+  ],
+  "accessibility": [
+    "Renders a <label> through @radix-ui/react-label; pass htmlFor to name a control."
+  ],
+  "related": [
+    "field",
+    "form",
+    "input"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "SessionRow",
+  "slug": "session-row",
+  "category": "Shell",
+  "import": "src/pages/chat-sidebar/SessionRow",
+  "sources": [
+    "src/pages/chat-sidebar/SessionRow.tsx",
+    "src/components/listShell.ts",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "SessionRow",
+  "summary": "One session row of the chat sidebar, behind a memo boundary so the 200+ row bodies do not re-execute when unrelated sidebar state moves. It takes its data as one view the row model builds and its callbacks as one actions object the shell builds once.",
+  "props": [
+    {
+      "name": "view",
+      "type": "SessionRowView",
+      "default": "",
+      "description": "Everything the row renders from, already masked for its origin by the row model: a peer row's view carries no local state. Includes the slot, scope, isPinned, isOut, isRunning, isRenaming, conductor and crew data, and the shell settings (compactSessionCards, colorMode, manualSort and others)."
+    },
+    {
+      "name": "actions",
+      "type": "SessionRowActions",
+      "default": "",
+      "description": "What a row can do: rename, duplicate, close, select, open in a new tab, open a peer session, native drag and keyboard reorder, conductor toggle, reference in chat. Built once in the shell, so the memo compares one stable reference."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default (full card)",
+      "description": "Agent and time meta line, title, then the secondary status line."
+    },
+    {
+      "name": "compact (title only)",
+      "description": "compactSessionCards hides the meta and secondary lines; one title-line mark stands in for an owed, blocked or unread state."
+    },
+    {
+      "name": "conductor lane",
+      "description": "A nested row indented 14px per depth (capped at 6) with a chevron for the sessions it opened."
+    },
+    {
+      "name": "peer / opens elsewhere",
+      "description": "A row owned by another machine or another page: rename, close, fork, drag and the row menu are withheld."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "selected",
+    "running",
+    "interrupted",
+    "pinned",
+    "muted",
+    "offline",
+    "renaming",
+    "colored",
+    "dragging"
+  ],
+  "rules": [
+    "The row type scale is three boxes, 12 / 20 / 16 (text-[10px] leading-[12px], text-[13px] leading-[20px], text-[11px] leading-[16px]), so the secondary line yields to the headline instead of competing with it; the constants are shared with the Crew Members roster. [src/components/listShell.ts]",
+    "The row's one status marker (spinner, bot, shield, loop, question, unread dot) leads the secondary line, immediately before the words it marks. It is built inside each branch's subtitle so a branch cannot supply one without the other. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "One ordered resolver picks the marker and the words together; owed decisions (an approval, a question, a loop waiting on you) outrank every working signal, because a blocking card keeps the turn running and the row would otherwise read Thinking while nothing can advance. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "The live dot leads the title only when the winning state is one of running, subagents or snapshot_live_work, so the dot and the secondary line always name the same state. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "A running turn shows a spinner, not a pulsing dot: actively working is the one state with a definite direction. A stalled goal loop flashes the whole row danger-red (session-loop-stalled) and reads interrupted in static danger text. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "Every glyph in a row is drawn at one size, ROW_ICON_PX = 10, the status marker, the meta line's markers and the pin alike. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "Rows are one line by default (truncate); wrapping the title to 2 or 3 lines is the user's opt-in, and the full string stays in the title attribute. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "No divider touches the open row: its highlight separates it. The divider overlays the row's last pixel (-mt-px) so the row pitch is constant. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "Peer-owned rows and rows that open elsewhere get no action group, rename, close, fork or drag: omitting beats disabling a control that would silently do nothing. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "A session open in its own window is dimmed to opacity 0.6 (unless it is the active one); a recent session gets a recency tint stripe as a box-shadow. [src/pages/chat-sidebar/SessionRow.tsx]",
+    "Specimens draw the DOM the row itself renders. The secondary last-message line, the trailing meta group and the title-line clamp come from files that are not vendored (SearchHitTail, SessionStatusLinksLine, RowTrailingMeta, cardLines); the title uses truncate, the default the code comment names, and the agent line is drawn as the full card shows it."
+  ],
+  "accessibility": [
+    "The row is a <div role=\"button\" tabindex=\"0\"> with aria-current=\"true\" when open and aria-disabled while the gateway is offline.",
+    "Enter or Space on the row opens it (only when the row itself has focus, so inner buttons keep their own keys).",
+    "ArrowUp and ArrowDown rove focus between rows of the same list without switching sessions; Alt+ArrowUp/ArrowDown reorders a movable row, declared in aria-keyshortcuts.",
+    "A status marker in front of its own visible label is decorative (aria-hidden); the live dot, the pin, the mute mark and the connected-channel marks are role=\"img\" with an aria-label.",
+    "The hover action group also reveals on focus-visible, :has(:focus-visible) and an open menu, and is always shown on touch ([@media(hover:none)]).",
+    "The digit-jump badge and the drag handle are aria-hidden; the shortcuts modal and aria-keyshortcuts are the accessible reference."
+  ],
+  "related": [
+    "nav-item",
+    "icon-button-group",
+    "icon-button",
+    "context-menu",
+    "dropdown-menu"
+  ]
+}

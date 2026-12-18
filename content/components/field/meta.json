@@ -1,0 +1,102 @@
+{
+  "name": "Field",
+  "slug": "field",
+  "category": "Forms",
+  "import": "src/components/ui/field",
+  "sources": [
+    "src/components/ui/field.tsx",
+    "src/components/ui/field-row.tsx",
+    "src/components/ui/label.tsx",
+    "src/components/ui/separator.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Field",
+  "summary": "shadcn/ui Field (new-york-v4 registry source) on this theme's tokens: a labelled form group with description and error text, set per orientation. FieldRow and FieldRows build read-only label/value rows on the same primitives.",
+  "props": [
+    {
+      "name": "orientation",
+      "type": "'vertical' | 'horizontal' | 'responsive'",
+      "default": "'vertical'",
+      "description": "Field only. Sets the layout and is written to data-orientation."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "description": "Merged after the field's own classes with cn."
+    },
+    {
+      "name": "errors",
+      "type": "Array<{ message?: string } | undefined>",
+      "default": "undefined",
+      "description": "FieldError only. Used when it has no children: one unique message renders as text, several as a list."
+    },
+    {
+      "name": "variant",
+      "type": "'legend' | 'label'",
+      "default": "'legend'",
+      "description": "FieldLegend only. Written to data-variant; legend is text-base, label is text-sm."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "undefined",
+      "description": "FieldRow only. Optional, so a run of rows can continue a group without repeating it."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "FieldRow only. Rendered in an IconButtonGroup (reveal) at the end of the value."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "description": "FieldRow only. Sets the value in the code face (font-mono), for names, references and commands."
+    }
+  ],
+  "variants": [
+    {
+      "name": "vertical",
+      "description": "flex-col gap-1; children are full width. The default."
+    },
+    {
+      "name": "horizontal",
+      "description": "flex-row items-center gap-3; a FieldContent beside the control aligns to the start."
+    },
+    {
+      "name": "responsive",
+      "description": "Stacked (flex-col gap-x-4 gap-y-1) until the enclosing @container/field-group reaches @md, then a row."
+    },
+    {
+      "name": "FieldRow",
+      "description": "Responsive Field with a 140px label column from @md, a border-t hairline between rows and a revealed action group."
+    }
+  ],
+  "states": [
+    "default",
+    "invalid",
+    "disabled"
+  ],
+  "rules": [
+    "Descriptions and errors use the 12px hint size, and the gap is set per orientation (the dashboard's forms put a label 4px above its control). Otherwise this is the registry file as published. [src/components/ui/field.tsx]",
+    "Colour tokens are mapped: destructive to danger, muted-foreground to muted, background to bg, primary to accent. [src/components/ui/field.tsx]",
+    "FieldRows is the field group the rows' responsive layout measures: label beside value from its @md width, label above value below it. [src/components/ui/field-row.tsx]",
+    "FieldRow actions appear on hover or keyboard focus, and are always shown on touch. [src/components/ui/field-row.tsx]",
+    "FieldError renders nothing when it has no children and no errors."
+  ],
+  "accessibility": [
+    "Field renders role=\"group\".",
+    "FieldError renders role=\"alert\".",
+    "data-invalid=\"true\" on the Field sets text-danger on it; the control carries its own aria-invalid.",
+    "The label dims with the field through group-data-[disabled=true]/field:opacity-50."
+  ],
+  "related": [
+    "label",
+    "form",
+    "input",
+    "icon-button-group",
+    "separator"
+  ]
+}

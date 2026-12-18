@@ -1,0 +1,96 @@
+{
+  "name": "RadixSelect",
+  "slug": "radix-select",
+  "category": "Forms",
+  "import": "src/components/ui/select",
+  "sources": [
+    "src/components/ui/select.tsx"
+  ],
+  "symbol": "Select",
+  "summary": "A shadcn-style wrapper around Radix Select, themed to match the dropdown menu. It is the primitive behind SettingsSelect, the choke point for every dropdown on the Settings pages. Selected items use the accent treatment with the check on the right.",
+  "props": [
+    {
+      "name": "open / defaultOpen / onOpenChange",
+      "type": "boolean / boolean / (open: boolean) => void",
+      "default": "",
+      "description": "Select (the root) keeps its own open state when uncontrolled, so it can close an open list when its Crew is hidden behind a remote one, as a click outside would. The value is untouched."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "SelectTrigger only. The control is writing its own change: it stays focusable (not Radix-disabled, which drops a keyboard user to the page) but wears the disabled look and refuses the pointer. The caller carries aria-disabled / aria-busy and the change guard."
+    },
+    {
+      "name": "variant",
+      "type": "'title'",
+      "default": "undefined",
+      "description": "SelectTrigger only. A borderless trigger that reads as a page title (the memory store switcher)."
+    },
+    {
+      "name": "position",
+      "type": "'popper' | 'item-aligned'",
+      "default": "'popper'",
+      "description": "SelectContent only. In popper mode the panel is exactly the trigger's width (w-[var(--radix-select-trigger-width)]); sideOffset is 4."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "description": "Merged after the classes of each part with cn."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default trigger",
+      "description": "Full-width outlined trigger with a ChevronDown (14px, text-muted)."
+    },
+    {
+      "name": "title trigger",
+      "description": "gap-1 rounded-lg border-none bg-transparent, text-[15px] font-semibold."
+    },
+    {
+      "name": "SelectContent",
+      "description": "Popper panel: rounded-lg border bg-bg-elevated p-1 shadow-lg, max-h-[240px], with scroll buttons around a p-0 viewport."
+    },
+    {
+      "name": "SelectItem",
+      "description": "text-[13px] row with a check indicator on the right while selected."
+    },
+    {
+      "name": "SelectLabel / SelectSeparator",
+      "description": "Group caption (text-[11px] font-semibold text-muted) and a mx-1 my-1 h-px bg-border rule."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "busy",
+    "open",
+    "checked",
+    "item-focus",
+    "item-disabled"
+  ],
+  "rules": [
+    "The selected item uses the accent treatment (accent-subtle wash, accent text, semibold) instead of stock shadcn's check-only look, with the check on the right to match. [src/components/ui/select.tsx]",
+    "Entry animation only. Radix suspends unmount until an exit animation finishes, and the still-mounted dismissable layer consumes the next pointer-down, so an exit animation would make a re-click on the trigger a no-op for the animation's whole duration. [src/components/ui/select.tsx]",
+    "Popper mode: the panel is exactly the trigger's width. There is no min-w on purpose, because a floor wider than the trigger makes the popup overhang it; a caller whose rows need more room widens the trigger. [src/components/ui/select.tsx]",
+    "The disabled look hangs off both data-[disabled] and :disabled: an ancestor <fieldset disabled> disables the native button without Radix knowing. [src/components/ui/select.tsx]",
+    "Escape dismisses only the select: the keydown stops propagating (never preventDefault), so window-level Escape handlers such as a hosting modal do not also close. [src/components/ui/select.tsx]",
+    "The panel portals into the owning pane's overlay root, so content opened in the local dashboard hides with it behind a remote Crew. [src/components/ui/select.tsx]"
+  ],
+  "accessibility": [
+    "The trigger is a Radix trigger (a button with role=combobox), and the list is role=listbox with role=option items.",
+    "The chevrons, the scroll-button glyphs and the check are aria-hidden.",
+    "Focus returns to the trigger on close; after a pointer pick the keyboard focus cue is not painted (quietNextFocus).",
+    "busy keeps the trigger focusable instead of taking it out of the tab order."
+  ],
+  "related": [
+    "select",
+    "native-select",
+    "settings-select",
+    "dropdown-menu"
+  ]
+}

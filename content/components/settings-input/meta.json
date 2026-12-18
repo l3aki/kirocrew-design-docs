@@ -1,0 +1,149 @@
+{
+  "name": "SettingsInput",
+  "slug": "settings-input",
+  "category": "Settings",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/settings.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "SettingsInput",
+  "summary": "A Settings field row for typed values: a caption with an optional description and hint, over a single-line Input or a multiline textarea. It lays out stacked for text and as one row for numbers.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "The caption. Renders as <label htmlFor> tied to the control, so it is the control's accessible name by default."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "undefined",
+      "description": "An info tip beside the caption."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "onBlur / onKeyDown / onFocus",
+      "type": "React event handlers",
+      "default": "undefined",
+      "description": "Pass-throughs on the control itself. onKeyDown exists for panels that commit on blur and need Enter to commit."
+    },
+    {
+      "name": "onCompositionStart / onCompositionEnd",
+      "type": "React composition handlers",
+      "default": "undefined",
+      "description": "Pass-throughs so callers can spread ime.bindComposition() from useImeGuard onto the control."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "'text' | 'number' | 'time'",
+      "default": "'text'",
+      "description": "A non-multiline number input lays out inline-fixed; the rest are stacked."
+    },
+    {
+      "name": "min / max / step",
+      "type": "number",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Renders a 3-row textarea instead of the Input."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "undefined",
+      "description": "Wins the name computation; the multiline control falls back to the caption."
+    },
+    {
+      "name": "configKey",
+      "type": "string",
+      "default": "undefined",
+      "description": "Backend config key this input writes."
+    },
+    {
+      "name": "invalidMessageId",
+      "type": "string",
+      "default": "undefined",
+      "description": "Id of the element explaining why the current value was refused. When set, the control is marked aria-invalid and described by that element."
+    },
+    {
+      "name": "after",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Rendered under the control inside the row, e.g. the refusal notice invalidMessageId names."
+    }
+  ],
+  "variants": [
+    {
+      "name": "stacked",
+      "description": "Caption above, full-width control below. For text a person types in order."
+    },
+    {
+      "name": "inline-fixed",
+      "description": "A number input: caption left, control right, with a 12rem floor on the control, inside a settings box only."
+    },
+    {
+      "name": "multiline",
+      "description": "A 3-row textarea, resizable vertically (resize-y)."
+    }
+  ],
+  "states": [
+    "default",
+    "focus-visible",
+    "invalid",
+    "disabled"
+  ],
+  "rules": [
+    "The row is stacked outside a settings box. Inline layouts apply only inside [data-settings-box] (the in-[[data-settings-box]]: variants), which covers both SettingsCard's box and a grouped Card's. [src/components/settings.tsx]",
+    "Stacked is for text a person types in order (a form), where a half-width box and its error would cramp. [src/components/settings.tsx]",
+    "A per-instance useId pairs the caption's htmlFor with the control; before this the single-line input had no accessible name unless a caller duplicated the caption in aria-label. [src/components/settings.tsx]",
+    "The control is the shared Input with className flex-none (flex-none border-danger when invalid), merged with tailwind-merge. [src/components/settings.tsx]",
+    "Layout: website/docs/page-layout.md, \"Settings groups\". [src/components/settings.tsx]"
+  ],
+  "accessibility": [
+    "The caption is a <label htmlFor> bound to the control by a generated id.",
+    "invalidMessageId sets aria-invalid=\"true\" and aria-describedby on the control.",
+    "Rows carry data-setting-label (and data-setting-key when configKey is set) as highlight anchors for settings deep links."
+  ],
+  "related": [
+    "settings-card",
+    "settings-toggle",
+    "settings-select",
+    "input",
+    "textarea"
+  ]
+}

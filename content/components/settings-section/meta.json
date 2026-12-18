@@ -1,0 +1,87 @@
+{
+  "name": "SettingsSection",
+  "slug": "settings-section",
+  "category": "Settings",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/settings.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "SettingsSection",
+  "summary": "The group heading and the description above one Settings group box. Every group on a Settings page is titled, so the header always renders. It can also be a disclosure that hides its own rows until clicked.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "",
+      "description": "Section heading. Required: every SettingsSection in the app is titled."
+    },
+    {
+      "name": "badge",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Rendered inline after the title, such as a platform or status tag. A sibling of the title text, so a getByText(title) query still matches the header exactly."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "undefined",
+      "description": "An info tip beside the heading, for a section's introduction said once for a reader who wants it. A sentence the reader needs to make a choice stays visible instead."
+    },
+    {
+      "name": "description",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "One line under the heading, at the heading's indent. For a sentence the reader needs before the rows; anything else belongs in hint."
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Render the header as a disclosure that hides its own rows until clicked. Collapsed by default when set."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "The body, normally a SettingsCard."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "A plain h4 header, optional description, then the body."
+    },
+    {
+      "name": "collapsible",
+      "description": "The whole header is a button around a ChevronRight and the h4; the body is unmounted while closed."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "closed",
+    "open"
+  ],
+  "rules": [
+    "Every section's content width is SETTINGS_CONTENT_MAX_W (max-w-[720px]), so a group's right edge lines up with the next. [src/components/settings.tsx]",
+    "mt-6 separates a section from the previous section's controls; first:mt-0 drops it for the first section on a tab, which already has the pane's own gap above it. The fragment adds no DOM node, so only the leading header matches. [src/components/settings.tsx]",
+    "Loose text a panel puts between the heading and its box takes the heading's indent (px-4), while a child that is or holds a settings box keeps the full width. [src/components/settings.tsx]",
+    "A collapsed group is unmounted rather than hidden: an aria-hidden subtree would still cost a screen-reader user their place in the tab order. [src/components/settings.tsx]",
+    "The whole header is the control, not a chevron beside it, because a 14px target next to a clickable-looking title is the classic near-miss. The h4 stays the heading, so the document outline is unchanged. [src/components/settings.tsx]",
+    "A collapsible group opens itself, and closes again in the same commit if it does not hold the row, when a settings deep link is looking for a row inside it; a group the reader opened is never closed by the probe. [src/components/settings.tsx]",
+    "Rendered here as the idle states the code defines. The hint (an InfoTip) and badge slots are not drawn."
+  ],
+  "accessibility": [
+    "The collapsible header is a <button type=\"button\"> with aria-expanded and aria-controls pointing at the body id.",
+    "The heading stays an <h4> inside the button.",
+    "A closed group renders no body at all, so nothing hidden remains in the tab order."
+  ],
+  "related": [
+    "settings-card",
+    "settings-input",
+    "settings-toggle",
+    "settings-select",
+    "info-tip"
+  ]
+}

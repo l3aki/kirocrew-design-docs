@@ -1,0 +1,129 @@
+{
+  "name": "SettingsToggle",
+  "slug": "settings-toggle",
+  "category": "Settings",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/settings.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "SettingsToggle",
+  "summary": "A flat Settings row: label and description on the left, a Toggle on the right. The switch is the row's one control; the label is stretched over the row so a click anywhere presses it.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "labelBadge",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Status beside the label, kept separate from its searchable and accessible name."
+    },
+    {
+      "name": "description",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Rich copy is allowed; the render path wraps it in a <div>."
+    },
+    {
+      "name": "descriptionBadge",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "A small status badge drawn before the description on the same line (e.g. a Restart badge)."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "undefined",
+      "description": "An info tip beside the label, for prose that explains what the control is. Use description only when the sentence is needed to make the choice."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: boolean) => void",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "The toggle is saving its own change. The switch keeps keyboard focus and ignores presses while the save runs, announced as aria-disabled and aria-busy. The row click is ignored too."
+    },
+    {
+      "name": "configKey",
+      "type": "string",
+      "default": "undefined",
+      "description": "Backend config key this toggle writes."
+    },
+    {
+      "name": "settingId",
+      "type": "string",
+      "default": "undefined",
+      "description": "Stable highlight anchor (data-setting-id) for a row with no gateway configKey."
+    },
+    {
+      "name": "describedBy",
+      "type": "string",
+      "default": "undefined",
+      "description": "Id of an element describing a consequence of flipping the toggle, rendered outside the row. Threaded to the switch's aria-describedby."
+    },
+    {
+      "name": "anchor",
+      "type": "boolean",
+      "default": "true",
+      "description": "false drops the data-setting-* highlight anchors, for a copy of a row drawn somewhere else."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Label, optional description, switch."
+    },
+    {
+      "name": "with description badge",
+      "description": "descriptionBadge and description in separate blocks on one wrapping line."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "on",
+    "off",
+    "disabled",
+    "busy"
+  ],
+  "rules": [
+    "The row itself is not a control and handles nothing. A row that was also a button gave every setting two Tab stops, and the first read out as a button that never said on or off. [src/components/settings.tsx]",
+    "The label is stretched over the row (after:absolute after:inset-0), so a click anywhere on the row presses the switch, the way a click on any label does. [src/components/settings.tsx]",
+    "A link or button inside a description stays above the label's stretched layer ([&_a]:relative [&_button]:relative), so it is pressed itself instead of the switch. [src/components/settings.tsx]",
+    "Use description only for a sentence needed to make the choice (a consequence, a cost, where data goes, a status); anything a reader wants once belongs in hint. [src/components/settings.tsx]",
+    "The switch is described by the row's own description first, then the caller's describedBy: the order they are read on screen. [src/components/settings.tsx]",
+    "The info tip (hint) is not drawn in the specimens."
+  ],
+  "accessibility": [
+    "The switch is a real <button role=\"switch\"> with aria-checked, tied to the label by id.",
+    "disabled and busy both set aria-disabled; busy also sets aria-busy and keeps the tab stop, while a plain disabled switch leaves the tab order (tabindex -1).",
+    "The switch's aria-describedby lists the description id and the caller's describedBy."
+  ],
+  "related": [
+    "toggle",
+    "settings-card",
+    "settings-select",
+    "info-tip"
+  ]
+}

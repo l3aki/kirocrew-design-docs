@@ -1,0 +1,86 @@
+{
+  "name": "Form",
+  "slug": "form",
+  "category": "Forms",
+  "import": "src/components/ui/form",
+  "sources": [
+    "src/components/ui/form.tsx",
+    "src/components/ui/label.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Form",
+  "summary": "shadcn/ui Form (new-york registry source): react-hook-form wiring around Label. Form is FormProvider; FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage read the field's error state and set ids and ARIA attributes for you.",
+  "props": [
+    {
+      "name": "FormField",
+      "type": "ControllerProps<TFieldValues, TName>",
+      "default": "",
+      "description": "A react-hook-form Controller that also provides the field name to its descendants."
+    },
+    {
+      "name": "FormItem",
+      "type": "React.HTMLAttributes<HTMLDivElement>",
+      "default": "",
+      "description": "A div (space-y-1) that provides a useId id for the ids below. className is merged with cn."
+    },
+    {
+      "name": "FormLabel",
+      "type": "React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>",
+      "default": "",
+      "description": "A Label with htmlFor set to the control's id; takes text-danger while the field has an error."
+    },
+    {
+      "name": "FormControl",
+      "type": "React.ComponentPropsWithoutRef<typeof Slot>",
+      "default": "",
+      "description": "A Radix Slot: gives its single child id, aria-describedby and aria-invalid."
+    },
+    {
+      "name": "FormDescription",
+      "type": "React.HTMLAttributes<HTMLParagraphElement>",
+      "default": "",
+      "description": "A p (text-[12px] text-muted) with the description id."
+    },
+    {
+      "name": "FormMessage",
+      "type": "React.HTMLAttributes<HTMLParagraphElement>",
+      "default": "",
+      "description": "A p (text-[12px] font-medium text-danger) with the message id. Shows the field error message, else its children; renders nothing when both are empty."
+    },
+    {
+      "name": "useFormField",
+      "type": "() => { id, name, formItemId, formDescriptionId, formMessageId, ...fieldState }",
+      "default": "",
+      "description": "Throws when used outside FormField or FormItem."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Label, control, description."
+    },
+    {
+      "name": "error",
+      "description": "text-danger label, aria-invalid control, FormMessage under it."
+    }
+  ],
+  "states": [
+    "default",
+    "error"
+  ],
+  "rules": [
+    "Form is FormProvider itself and renders no element of its own. [src/components/ui/form.tsx]",
+    "Colour tokens are mapped from the registry: destructive to danger, muted-foreground to muted. [src/components/ui/form.tsx]",
+    "useFormField throws if it is used outside <FormField> or <FormItem>. [src/components/ui/form.tsx]"
+  ],
+  "accessibility": [
+    "FormLabel sets htmlFor to the control id, so the label names the control.",
+    "FormControl sets aria-describedby to the description id, plus the message id while there is an error.",
+    "FormControl sets aria-invalid from the field's error state."
+  ],
+  "related": [
+    "label",
+    "field",
+    "input"
+  ]
+}

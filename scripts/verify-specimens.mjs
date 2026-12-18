@@ -11,7 +11,7 @@ function hasToken(text, tok) {
   while (i >= 0) {
     const a = text[i - 1]
     const b = text[i + tok.length]
-    if ((a === undefined || !/[A-Za-z0-9_\-.:\[\]\/%@]/.test(a)) && (b === undefined || !/[A-Za-z0-9_\-.:\[\]\/%@]/.test(b))) return true
+    if ((a === undefined || a === '.' || !/[A-Za-z0-9_\-.:\[\]\/%@]/.test(a)) && (b === undefined || !/[A-Za-z0-9_\-.:\[\]\/%@]/.test(b))) return true
     i = text.indexOf(tok, i + 1)
   }
   return false

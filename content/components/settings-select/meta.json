@@ -1,0 +1,117 @@
+{
+  "name": "SettingsSelect",
+  "slug": "settings-select",
+  "category": "Settings",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/settings.tsx",
+    "src/components/ui/select.tsx"
+  ],
+  "symbol": "SettingsSelect",
+  "summary": "One Settings row: the caption on the left, a dropdown on the right. The control sizes to its own content so a long selected label shows whole, with a 12rem floor so short dropdowns still read as one column.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "options",
+      "type": "string[]",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "optionLabels",
+      "type": "string[]",
+      "default": "undefined",
+      "description": "Display labels for each option (same order as options). Falls back to the option value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "action",
+      "type": "{ label: string; onSelect: () => void }",
+      "default": "undefined",
+      "description": "An action at the top of the dropdown (e.g. a new-workspace row)."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "This select is saving its own change: it keeps keyboard focus instead of going native disabled and refuses picks while the save runs."
+    },
+    {
+      "name": "configKey",
+      "type": "string",
+      "default": "undefined",
+      "description": "Schema-backed config key this select writes."
+    },
+    {
+      "name": "settingId",
+      "type": "string",
+      "default": "undefined",
+      "description": "Explicit UI row identity for deep links, independent of the config schema."
+    }
+  ],
+  "variants": [
+    {
+      "name": "inline-fixed",
+      "description": "Always: caption left, dropdown right inside a settings box; outside a box it stacks."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "busy"
+  ],
+  "rules": [
+    "A per-instance id pairs the caption's htmlFor with the select trigger, so the visible caption is the control's programmatic label. The aria-label stays as a fallback and carries the same string, so nothing double-announces. [src/components/settings.tsx]",
+    "The trigger can still cut a label wider than the whole box, so it carries the full text as its hover title; with no value the text is an em dash. [src/components/settings.tsx]",
+    "Reach for SettingsSelect at a dozen-ish fixed options and SettingsCombobox (searchable) past that. [src/components/settings.tsx]",
+    "The row wraps on the space it has (the box, not the viewport): a control too wide to sit beside its caption drops under it at full width instead of being clipped. [src/components/settings.tsx]",
+    "SettingsSelect renders SimpleSelect, which is not in the vendored source; the trigger in the specimens uses the classes of the Radix select it documents itself as using. [src/components/ui/select.tsx]"
+  ],
+  "accessibility": [
+    "The caption is a <label htmlFor> bound to the trigger by a generated id, and the trigger also gets aria-label with the same text.",
+    "The trigger's title carries the selected label in full.",
+    "busy keeps keyboard focus on the control."
+  ],
+  "related": [
+    "radix-select",
+    "select",
+    "settings-card",
+    "settings-input"
+  ]
+}

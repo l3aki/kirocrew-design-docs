@@ -1,0 +1,109 @@
+{
+  "name": "Glass",
+  "slug": "glass",
+  "category": "Shell",
+  "import": "src/components/Glass",
+  "sources": [
+    "src/components/Glass.tsx",
+    "src/components/ui/liquid-glass.tsx",
+    "src/styles/liquid-glass.css"
+  ],
+  "symbol": "Glass",
+  "summary": "The one place the Liquid Glass recipe lives. Every surface that floats over the transcript in the composer dock wears the same material: the theme's glass tint over a blurred backdrop, an even top/bottom light band, a 1px edge line down each side and a half-pixel hairline outside the top and bottom edges. No ring.",
+  "props": [
+    {
+      "name": "variant",
+      "type": "'panel' | 'chip'",
+      "default": "'panel'",
+      "description": "Names which kind of box it is. Both share the same optics (lightIntensity 25); the chip once ran lighter."
+    },
+    {
+      "name": "thickness",
+      "type": "'ultrathin' | 'thin' | 'regular' | 'thick' | 'ultrathick'",
+      "default": "'thin'",
+      "description": "How much of what lies under the pane shows through. A material step: blur radius (2 / 4 / 8 / 14 / 28 px) and tint move together. Puts glass-<step> on the host."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "",
+      "description": "Corner radius in px of the pane. Required."
+    },
+    {
+      "name": "as",
+      "type": "'div' | 'span' | 'button'",
+      "default": "'div'",
+      "description": "Which element the pane IS. A follow-up chip is <Glass as=\"button\">."
+    },
+    {
+      "name": "rimSize",
+      "type": "number",
+      "default": "undefined",
+      "description": "The smaller side, in px, the rim is sized from, so a pane that changes height on screen keeps one rim width. Omitted, the measured size is used."
+    },
+    {
+      "name": "className / style",
+      "type": "string / CSSProperties",
+      "default": "",
+      "description": "Go on the host and carry layout (margin, width, flex, padding) plus the box-shadow state the caller owns: glass-shadow, plus approval-glow while a decision is pending."
+    }
+  ],
+  "variants": [
+    {
+      "name": "ultrathin … ultrathick",
+      "description": "glass-<step> sets --glass-tint-step and --glass-tint; blur 2, 4, 8, 14, 28 px."
+    },
+    {
+      "name": "glass-accent",
+      "description": "Mixes 14% accent into the tint and the light bands. A picked chip, an attached card, a progress bar."
+    },
+    {
+      "name": "glass-warn",
+      "description": "Mixes 12% warn. The incognito chip, a queued message."
+    },
+    {
+      "name": "glass-danger",
+      "description": "Mixes 12% danger. The offline readout capsule, an error pane."
+    },
+    {
+      "name": "glass-faded",
+      "description": "Thins the tint to 55% for a pane that recedes. Never opacity on the host."
+    },
+    {
+      "name": "glass-hover",
+      "description": "Brightens an interactive pane a step on hover (8% text mixed into the tint)."
+    },
+    {
+      "name": "glass-shadow / approval-glow",
+      "description": "The neutral rest shadow every pane wears, and the warm glow that takes its slot while a decision is pending."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "reduced-transparency",
+    "prefers-contrast",
+    "no-backdrop-filter"
+  ],
+  "rules": [
+    "The pane IS the host element: there is no wrapper box. The effect layers are <span>s at z-index -1 inside the host's own stacking context (isolation: isolate), under the children, which render directly. [src/components/ui/liquid-glass.tsx]",
+    "The glass-<step> class goes first so a caller's tint modifier (glass-accent, glass-warn, …) mixes into this step's tint, never into the root's. [src/components/Glass.tsx]",
+    "Call sites say what they are (variant), how round (radius) and which element (as); they never restate the optics. The optics are not open for override: change the recipe, not the call site. [src/components/Glass.tsx]",
+    "Focus changes nothing on the pane (maintainer decision): no theme colour, no brighter tint, no darker side lines, no deeper shadow. The focus indicator is the caret, or the app's own :focus-visible ring on a pane that is itself the control. [src/components/Glass.tsx]",
+    "A step is tuned so a pane over a plain page keeps the same overall colour at every step (light: #f8f8f8 over white); thin is the pre-ladder recipe and the default. [src/components/Glass.tsx]",
+    "Recession is a tint step (glass-faded) and never opacity on the host: an ancestor with opacity below 1 is a backdrop root, so the pane's own backdrop-filter layers would have nothing to sample and the glass would turn into a flat wash. [src/styles/liquid-glass.css]",
+    "Under prefers-reduced-transparency, the user's Translucent panels switch off, no backdrop-filter support, or prefers-contrast: more, the pane solidifies to bg-elevated with a 1px outline, and every [data-liquid-glass-layer] is hidden. [src/styles/liquid-glass.css]",
+    "The hue modifiers swap --glass-band as well as --glass-tint, so the lit edges carry the hue; a white band on a purple pane read as a white frame around it, not as light. [src/styles/liquid-glass.css]",
+    "Specimens reproduce the host and the frost, bevel and rim layers for a fixed 280x64 size (radius 16), with the formulas from the code. The refraction layer (an SVG displacement filter driven by a canvas-rasterised map, which needs a measured size) is not drawn. The inline width and height on the host are only there to give the specimen a size."
+  ],
+  "accessibility": [
+    "Every layer and the filter svg carry aria-hidden and data-liquid-glass-layer; the data attribute, not aria-hidden, is what the solidifying CSS hides, because the children render directly.",
+    "A host rendered as <button> keeps valid phrasing content, since the layers are <span>s.",
+    "prefers-contrast: more gives every pane a --text outline (accent, warn and danger panes keep their own colour) and the keyboard focus ring is re-asserted on glass buttons."
+  ],
+  "related": [
+    "composer",
+    "popover",
+    "card"
+  ]
+}

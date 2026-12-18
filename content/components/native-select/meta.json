@@ -1,0 +1,80 @@
+{
+  "name": "NativeSelect",
+  "slug": "native-select",
+  "category": "Forms",
+  "import": "src/components/ui/native-select",
+  "sources": [
+    "src/components/ui/native-select.tsx",
+    "src/components/ui/select.tsx"
+  ],
+  "symbol": "NativeSelect",
+  "summary": "A styled native <select>: shadcn's native-select primitive, mirroring the Radix select trigger so the two read as the same control. The platform draws the option list, so it scrolls, type-aheads and is accessible with none of this app's code involved.",
+  "props": [
+    {
+      "name": "wrapperStyle",
+      "type": "React.CSSProperties",
+      "default": "undefined",
+      "description": "Inline style for the positioning wrapper, where a caller's sizing belongs."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "The control is writing its own change: it keeps its tab stop but wears the disabled look and refuses the pointer. The caller carries the aria-disabled / aria-busy attrs and the change guard."
+    },
+    {
+      "name": "variant",
+      "type": "'title'",
+      "default": "undefined",
+      "description": "A borderless control that reads as a page title, as the Radix trigger's title variant."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "description": "Merged after the select's classes with cn."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentPropsWithoutRef<'select'>",
+      "default": "",
+      "description": "Every native select attribute. The ref is forwarded to the <select>."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Outlined, bg-bg-elevated, rounded-md, text-base."
+    },
+    {
+      "name": "title",
+      "description": "gap-1 rounded-lg border-none bg-transparent, text-[15px] font-semibold."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "busy"
+  ],
+  "rules": [
+    "text-base (16px), not the Radix trigger's text-sm: iOS Safari zooms the page when a form control under 16px takes focus. [src/components/ui/native-select.tsx]",
+    "The wrapper is the layout box: a caller's sizing (a flex basis, a min-width) has to land on it through wrapperStyle, because the <select> is w-full inside it and a flex rule there is inert. [src/components/ui/native-select.tsx]",
+    "The chevron gutter is the inline style padding-inline-end: 2.25rem, not a pr-9 class, because tailwind-merge cannot split a caller's px-* shorthand and the arrow would paint over the text. [src/components/ui/native-select.tsx]",
+    "appearance-none plus the chevron overlay replaces the platform's own arrow. [src/components/ui/native-select.tsx]",
+    "color-scheme is declared per theme on the root in index.css, so the OS-drawn popup follows the app's light/dark setting. [src/components/ui/native-select.tsx]",
+    "NativeSelectOptGroup is not ported from shadcn: nothing here has grouped options. [src/components/ui/native-select.tsx]",
+    "Choose it for native behaviour, better performance and mobile; choose the Radix select for custom styling, animation and complex interaction. [src/components/ui/native-select.tsx]"
+  ],
+  "accessibility": [
+    "A real <select>: native keyboard handling, type-ahead and option list.",
+    "The chevron is aria-hidden and pointer-events-none.",
+    "busy keeps the tab stop, unlike native disabled, which drops a keyboard user to the page."
+  ],
+  "related": [
+    "radix-select",
+    "select",
+    "input"
+  ]
+}

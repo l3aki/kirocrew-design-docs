@@ -1,0 +1,120 @@
+{
+  "name": "Composer (ChatInput)",
+  "slug": "composer",
+  "category": "Shell",
+  "import": "src/components/ChatInput",
+  "sources": [
+    "src/components/ChatInput.tsx",
+    "src/components/Glass.tsx",
+    "src/components/ui/liquid-glass.tsx",
+    "src/styles/liquid-glass.css"
+  ],
+  "symbol": "ChatInput",
+  "summary": "The chat composer: the input area that docks under the transcript. One Liquid Glass pane holds the approval bar, notices, the text column and the bottom action row; a context shelf of chips (project, agent, model) sits below it on the bare page.",
+  "props": [
+    {
+      "name": "inlineToolbarWhileFits",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets the box take a one-row capsule shape (the toolbar on the text's line) while the draft fits one row. Off, the box is always the two-row shape the specimens show."
+    },
+    {
+      "name": "value / onChange",
+      "type": "string / (value: string) => void",
+      "default": "",
+      "description": "The draft."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "",
+      "description": "Read-only textarea at opacity-40 with pointer-events-none, aria-disabled."
+    },
+    {
+      "name": "memoryMode",
+      "type": "'incognito' | 'temporary' | other",
+      "default": "",
+      "description": "Incognito draws a 2px border-warn on the card, temporary a 2px border-aim."
+    },
+    {
+      "name": "onUploadFiles",
+      "type": "function",
+      "default": "undefined",
+      "description": "Without it the attach \"+\" is absent and a more menu exists on a host that needs it."
+    },
+    {
+      "name": "onProjectClick / onAgentClick / onModelClick",
+      "type": "function",
+      "default": "undefined",
+      "description": "Each one draws its chip on the context shelf."
+    },
+    {
+      "name": "sessionControls",
+      "type": "array",
+      "default": "undefined",
+      "description": "App-contributed chips in their own group on the shelf, bounded at 2 (MAX_INLINE_SESSION_CONTROLS) by the max-two-buttons-per-row rule."
+    },
+    {
+      "name": "…",
+      "type": "ChatInputProps",
+      "default": "",
+      "description": "The full prop type lives in chat-input/props, which is not vendored; the file is large (about 1,850 lines)."
+    }
+  ],
+  "variants": [
+    {
+      "name": "two-row (default)",
+      "description": "rounded-2xl card: text column above, bottom row (attach and controls left, send right)."
+    },
+    {
+      "name": "one-row capsule",
+      "description": "inlineToolbarWhileFits and a draft that fits: rounded-[23px], the bottom row becomes display: contents and its clusters flank the text."
+    },
+    {
+      "name": "approval attached",
+      "description": "hasApproval: the card takes rounded-b-2xl rounded-t-none and the pane wears approval-glow."
+    },
+    {
+      "name": "collapsed",
+      "description": "A CollapsedComposerBar replaces the box; the shelf stands down with it."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "incognito",
+    "temporary",
+    "disabled",
+    "approval",
+    "typing-locked",
+    "busy",
+    "collapsed",
+    "terminal"
+  ],
+  "rules": [
+    "ONE Liquid Glass pane holds the approval bar, the notices, the composer and the collapsed bar, so a bar fused to the composer's top shares its pane instead of meeting it at a seam. It is always mounted so an approval landing never remounts the editor. [src/components/ChatInput.tsx]",
+    "The pane wears the neutral glass-shadow like every other glass pane, and adds approval-glow while a decision is pending; the glow takes the shadow slot. It does not change on focus: the caret is the focus indicator. [src/components/ChatInput.tsx]",
+    "The pane is radius 16 in the two-row shape (COMPOSER_RADIUS) and half the row's height in the one-row capsule. The rim is sized from the two-row height in both shapes, or the lit edge would thin to half its width every time the draft is cleared. [src/components/ChatInput.tsx]",
+    "input-area is a stable theming hook (website/docs/theming-contract.md); the send button's class primary is one too (button.primary). [src/components/ChatInput.tsx]",
+    "The textarea is block: an inline-block textarea leaves a descender gap under itself that makes the paste-highlight mirror's scrollTop clamp to a smaller value than the textarea's. [src/components/ChatInput.tsx]",
+    "Each notice row is a thick pane of its own, because the composer's pane they sit in is the thin step and a bare or tinted row would let the transcript show through. [src/components/ChatInput.tsx]",
+    "The Resume pill is labelled, not an icon: it is the one control whose action a first-time user cannot infer from a glyph, and at 32px round it was identical to Send. The visible text is the accessible name, so there is no aria-label (WCAG 2.5.3). [src/components/ChatInput.tsx]",
+    "The context shelf is a plain full-width row on a glass-shelf fade, so its chips read against plain page and not against whatever scrolls under the dock. [src/components/ChatInput.tsx]",
+    "Drag handle: shown on pointer devices only; touch and a collapsed composer keep its 6px box as the separation from the strip above and drop only the affordance. [src/components/ChatInput.tsx]",
+    "The idle DOM is reproduced for an empty draft on the textarea editor path (the rich-text editor, when on, replaces the textarea), for a 560px pane. ComposerSizer, INPUT_TYPO, the attach menu, the mode picker and the agent, model and branch chips are in files that are not vendored, so they are not drawn; the pane's refraction layer needs a measured size and is not drawn."
+  ],
+  "accessibility": [
+    "The textarea has aria-label (Message input by default, or inputAriaLabel); a disabled composer sets aria-disabled and is read-only.",
+    "The drag handle is aria-hidden and carries no interactive semantics: the textarea already auto-sizes and there is no per-pixel keyboard resize.",
+    "Typing-locked and busy states keep their controls reachable; Send is a real <button> and is disabled while the draft is empty.",
+    "The project chip is a <button> with aria-label and aria-busy while a switch is pending; a polite sr-only status announces the switch.",
+    "A draft with a list line gets a screen-reader-only hint (aria-describedby) about leaving the composer with Esc then Tab."
+  ],
+  "related": [
+    "glass",
+    "send-btn",
+    "textarea",
+    "icon-button",
+    "session-row"
+  ]
+}

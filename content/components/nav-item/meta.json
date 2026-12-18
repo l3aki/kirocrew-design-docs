@@ -1,0 +1,140 @@
+{
+  "name": "NavItem",
+  "slug": "nav-item",
+  "category": "Shell",
+  "import": "src/shell/nav/navRow",
+  "sources": [
+    "src/shell/nav/navRow.tsx"
+  ],
+  "symbol": "NavItem",
+  "summary": "One row of the navigation rail: an icon and a label that navigates to a path, or toggles a surface. It has an expanded, a collapsed icon-only and a phone-tile form, and a slot for badges and status marks at its right edge.",
+  "props": [
+    {
+      "name": "path",
+      "type": "string",
+      "default": "",
+      "description": "Where the row navigates."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "The resolved, translated label."
+    },
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Sized to 20px through the [&>*]:!w-5 [&>*]:!h-5 classes on the icon span, so brand marks and an app's own icon match the Lucide tiles."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "",
+      "description": "Paints the row as the current one."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "default": "",
+      "description": "Icon-only; the label becomes aria-label and a hover/focus flyout names the row."
+    },
+    {
+      "name": "badge",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "The row's right-edge indicators (see NavBadge). Last in the flex line."
+    },
+    {
+      "name": "onClickOverride",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Replaces navigation, for a row that toggles a surface (the docked terminal, the phone dialog). Exempt from the leave-page guard."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "navId",
+      "type": "string",
+      "default": "undefined",
+      "description": "Written to data-onboarding-nav and the shortcut hint's test id."
+    },
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Set on rows that toggle a surface rather than navigate. active only paints the row; without aria-pressed a screen reader announces an identical button whether the panel is open or shut."
+    },
+    {
+      "name": "touch",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Phone rail geometry for a collapsed row: a 64x56 rounded-xl tile with a 10px caption under the glyph."
+    },
+    {
+      "name": "replace",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Navigate with replace instead of a push. The phone drawer holds a duplicate history entry while open; a row leaving the chat page overwrites it so Back lands on the chat."
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "default": "undefined",
+      "description": "Phone tile caption when the full label is too long for a 64px tile. The accessible name stays the full label."
+    },
+    {
+      "name": "data-ui-location",
+      "type": "UiLocationId",
+      "default": "undefined",
+      "description": "A registered find_ui location, forwarded to the row element a person taps."
+    }
+  ],
+  "variants": [
+    {
+      "name": "expanded",
+      "description": "rounded-md py-2 pl-2.5 pr-2.5 with overflow-hidden, icon then truncating label."
+    },
+    {
+      "name": "collapsed",
+      "description": "Same row without overflow-hidden and without the label span: icon only."
+    },
+    {
+      "name": "touch (phone tile)",
+      "description": "collapsed with touch: w-16 h-14 flex-col rounded-xl and a caption."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "pressed",
+    "collapsed"
+  ],
+  "rules": [
+    "Hover paints (hover:bg-bg-hover/60, hover:text-text) and does not move: a scale on hover made every rail row grow under the cursor and nudge its neighbours. Press still scales (whileTap 0.97), as feedback for an action the user took. [src/shell/nav/navRow.tsx]",
+    "An expanded badge is in flow (shrink-0), never absolute: an absolute one sat on top of the hover/focus shortcut hint and the label ran under it. Only collapsed and phone-tile badges are absolute, in the icon's corner. [src/shell/nav/navRow.tsx]",
+    "The shortcut chord is in flow with max-w-0 and opacity-0, and only takes width on hover or focus-visible (group-hover/nav, group-focus-visible/nav), so the label does not pay for it permanently. [src/shell/nav/navRow.tsx]",
+    "The label span carries aria-label with the full label, not a title: its overflow is hidden and a longer translation would be cut off. Not title, because a page-wide getByTitle in an app's specs would match it. [src/shell/nav/navRow.tsx]",
+    "On the phone rail a flat tile keeps the muted colour at full opacity instead of the desktop rail's 70% icon dim, which measured 3.4:1 against a light surface. [src/shell/nav/navRow.tsx]",
+    "Collapsed, the unread dot, run-state dot and update/attention marks take fixed corners of the icon; the activity indicator is omitted, because a second anonymous dot competes with the unread badge. [src/shell/nav/navRow.tsx]",
+    "Specimens draw the row's own DOM. The shortcut chord (read from the shortcut registry) and the collapsed hover flyout (portalled) depend on runtime state and are not drawn."
+  ],
+  "accessibility": [
+    "The row is a <div role=\"button\" tabindex=\"0\"> that activates on Enter and Space, preventing the page scroll Space would cause.",
+    "A navigating active row sets aria-current=\"page\"; a row that toggles a surface sets aria-pressed and never aria-current.",
+    "Collapsed rows are named by aria-label.",
+    "aria-keyshortcuts declares the chord in ARIA grammar; the visible chord badge is aria-hidden.",
+    "Hover affordances also open on focus (onFocus/onBlur), so keyboard users get them.",
+    "Badges and status marks use role=\"status\" with an aria-label; the count pill's title holds the count-free label."
+  ],
+  "related": [
+    "session-row",
+    "icon-button",
+    "badge"
+  ]
+}

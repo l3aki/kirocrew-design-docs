@@ -1,0 +1,9 @@
+<figure data-label="Default">
+  <label class="block text-[13px] font-medium leading-none text-muted peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Label</label>
+</figure>
+<figure data-label="Tied to a control" data-note="htmlFor points at the control's id, so a click on the label focuses it and the label names it.">
+  <div style="max-width: 320px; display: flex; flex-direction: column; gap: 4px"><label for="label-example" class="block text-[13px] font-medium leading-none text-muted peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Name</label><input id="label-example" class="bg-bg-elevated border border-border rounded-md px-3 py-2 text-text text-sm font-body outline-hidden flex-1 min-w-0 transition-colors focus-ring" placeholder="Example placeholder"></div>
+</figure>
+<figure data-label="With a className" data-note="className is merged after the base classes with cn (tailwind-merge), so a later text colour replaces text-muted. This is how FormLabel paints an error: text-danger.">
+  <label class="block text-[13px] font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-danger">Label with text-danger</label>
+</figure>
