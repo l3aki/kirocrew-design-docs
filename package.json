@@ -1,0 +1,23 @@
+{
+  "name": "kirocrew-design-docs",
+  "version": "1.0.0",
+  "description": "Design documentation for the Kiro Crew dashboard, generated from the KiroCrew source.",
+  "scripts": {
+    "sync": "node scripts/sync-source.mjs",
+    "build": "node build.mjs",
+    "verify": "node scripts/verify-specimens.mjs",
+    "check": "npm run verify && npm run build",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "lucide-static": "^1.94.0",
+    "marked": "^18.4.2",
+    "tailwindcss": "^4.3.3",
+    "tw-animate-css": "^1.5.0",
+    "yaml": "^2.9.1"
+  },
+  "private": true
+}

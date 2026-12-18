@@ -1,0 +1,100 @@
+{
+  "name": "EmptyState",
+  "slug": "empty-state",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/EmptyState.stories.tsx"
+  ],
+  "symbol": "EmptyState",
+  "story": "src/stories/EmptyState.stories.tsx",
+  "summary": "The centred \"nothing here yet\" block (EmptyState) and its lighter sibling for a filter that hid a non-empty list (FilteredEmpty).",
+  "props": [
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Large faded icon (text-[40px] opacity-[.12])."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "undefined",
+      "description": "Optional supporting line, capped at max-w-[320px]."
+    },
+    {
+      "name": "action",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Optional CTA rendered below the subtitle, typically a SendBtn or Btn, so the empty state guides the user toward populating the surface."
+    },
+    {
+      "name": "testId",
+      "type": "string",
+      "default": "'empty-state'",
+      "description": "Base data-testid; the title, subtitle and action derive <base>-title, <base>-subtitle and <base>-action."
+    },
+    {
+      "name": "query (FilteredEmpty)",
+      "type": "string",
+      "default": "",
+      "description": "The filter text, echoed back in quotes."
+    },
+    {
+      "name": "onClear (FilteredEmpty)",
+      "type": "() => void",
+      "default": "",
+      "description": "Called by the clear-filter button."
+    },
+    {
+      "name": "noun (FilteredEmpty)",
+      "type": "string",
+      "default": "undefined",
+      "description": "Names what was filtered in the message."
+    },
+    {
+      "name": "testId (FilteredEmpty)",
+      "type": "string",
+      "default": "'filtered-empty'",
+      "description": "Base data-testid; the button is <base>-clear."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Icon, title and optional subtitle."
+    },
+    {
+      "name": "with action",
+      "description": "A CTA below the subtitle."
+    },
+    {
+      "name": "filtered",
+      "description": "FilteredEmpty: the query echoed back and a clear-filter link; no large icon."
+    }
+  ],
+  "states": [
+    "default",
+    "hover"
+  ],
+  "rules": [
+    "Consumers on a page that mounts several EmptyStates pass a specific testId, because a single shared id makes a Playwright lookup ambiguous. [src/components/ui.tsx]",
+    "FilteredEmpty is visually lighter than EmptyState (no large icon) to signal \"your data exists, your filter hid it\" rather than \"nothing here yet\". [src/components/ui.tsx]",
+    "FilteredEmpty echoes the query back so the user sees what excluded everything, and offers a clear-filter action. [src/components/ui.tsx]",
+    "FilteredEmpty wording comes from the i18n keys components.ui.no_noun_match, components.ui.no_matches_for and components.ui.clear_filter; the English catalog is not vendored, so the specimen text is a plain reading of those keys. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Plain divs and a native button for the clear-filter action; no role or aria attributes are set."
+  ],
+  "related": [
+    "btn",
+    "skeleton"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Dialog",
+  "slug": "dialog",
+  "category": "Overlays",
+  "import": "src/components/ui/dialog",
+  "sources": [
+    "src/components/ui/dialog.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Dialog",
+  "summary": "shadcn/ui dialog over Radix Dialog, themed to this repo's tokens. Radix owns the focus trap, focus restore, Escape, scroll lock and aria-modal. The family is Dialog, DialogTrigger, DialogPortal, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogBody, DialogFooter, DialogTitle and DialogDescription.",
+  "props": [
+    {
+      "name": "DialogContent.maxWidth",
+      "type": "number",
+      "default": "640",
+      "description": "Max width in px."
+    },
+    {
+      "name": "DialogContent.hideClose",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hide the built-in close button when the caller renders its own."
+    },
+    {
+      "name": "DialogContent.overlayClassName",
+      "type": "string",
+      "default": "undefined",
+      "description": "Raise one dialog's overlay above a lower modal without changing every caller."
+    },
+    {
+      "name": "DialogContent.className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with cn."
+    },
+    {
+      "name": "DialogContent.style",
+      "type": "React.CSSProperties",
+      "default": "undefined",
+      "description": "Spread after maxWidth and a maxHeight of 90vh."
+    },
+    {
+      "name": "DialogContent...props",
+      "type": "Radix Dialog.Content props",
+      "default": "",
+      "description": "Forwarded to Radix. aria-describedby is set to undefined by default."
+    },
+    {
+      "name": "className (Header, Body, Footer, Title, Description)",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after each part's defaults with cn. Header, Body and Footer also take native div attributes."
+    }
+  ],
+  "variants": [
+    {
+      "name": "with close button",
+      "description": "Default. An absolute right-4 top-3 close button with an X icon."
+    },
+    {
+      "name": "hideClose",
+      "description": "No built-in close button."
+    }
+  ],
+  "states": [
+    "open",
+    "closed",
+    "hover",
+    "focus-visible"
+  ],
+  "rules": [
+    "Adopting the primitive means deleting hand-rolled behaviour: Radix owns the focus trap, focus restore, Tab cycling, Escape, scroll lock, aria-modal and the nested-dialog focus stack. [src/components/ui/dialog.tsx]",
+    "Radix requires a DialogTitle inside DialogContent for the accessible name. DialogContent defaults aria-describedby to undefined; pass a DialogDescription and wire it explicitly if a description is wanted. [src/components/ui/dialog.tsx]",
+    "DialogContent is centred with -translate-x-1/2 -translate-y-1/2; do not add a slide-in-from-* pair, or the dialog flies in from off-screen. [src/components/ui/dialog.tsx]",
+    "The animation classes stay on the element that carries the ref and role=\"dialog\", not on a wrapper. [src/components/ui/dialog.tsx]",
+    "DialogHeader uses pr-12 to keep content clear of the close button. [src/components/ui/dialog.tsx]",
+    "The body is what scrolls, because the dialog is capped at 90vh. [src/components/ui/dialog.tsx]",
+    "The dialog is deliberately not in the local overlay root: a modal dialog holds the whole window while open and stays on screen across a Crew switch. [src/components/ui/dialog.tsx]",
+    "A passed aria-label drops aria-labelledby, because aria-labelledby outranks aria-label. [src/components/ui/dialog.tsx]",
+    "Specimens here build the footer buttons from the Btn classes in src/components/ui.tsx; the footer content is the caller's. [src/components/ui/dialog.tsx]"
+  ],
+  "accessibility": [
+    "Radix sets role=\"dialog\" and aria-modal; the specimens point aria-labelledby at DialogTitle (an h2).",
+    "The content stops keydown propagation so page shortcuts do not fire while typing; Escape still works because Radix listens in the capture phase.",
+    "The built-in close button has an aria-label from the components.dialog.close translation key; the specimens show it as \"Close\". The X icon is 16px.",
+    "The close button uses the focus-ring utility."
+  ],
+  "related": [
+    "modal",
+    "popover",
+    "btn"
+  ]
+}

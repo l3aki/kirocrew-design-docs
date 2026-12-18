@@ -1,0 +1,70 @@
+{
+  "name": "SourceBadge",
+  "slug": "source-badge",
+  "category": "Feedback",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/Badge.stories.tsx"
+  ],
+  "symbol": "SourceBadge",
+  "story": "src/stories/Badge.stories.tsx",
+  "summary": "The provenance pill: one colour per known source, a neutral grey pill for anything else.",
+  "props": [
+    {
+      "name": "source",
+      "type": "string",
+      "default": "",
+      "description": "Picks the colour: 'package', 'kirocrew' and 'project' are known; anything else is neutral. Shown as the text when no children are given."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "A translated label shown in place of the raw source value."
+    },
+    {
+      "name": "tone",
+      "type": "'auto' | 'neutral'",
+      "default": "'auto'",
+      "description": "neutral forces the grey style for every source."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined",
+      "description": "Native tooltip."
+    }
+  ],
+  "variants": [
+    {
+      "name": "package",
+      "description": "bg-aim-subtle text-aim border-aim/30."
+    },
+    {
+      "name": "kirocrew",
+      "description": "Neutral: bg-bg-elevated text-muted border-border."
+    },
+    {
+      "name": "project",
+      "description": "text-ok border-ok/30."
+    },
+    {
+      "name": "neutral",
+      "description": "The grey style, also used for any unknown source."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "Pass children to show a translated label instead of the raw field value, which is an internal identifier in every language. [src/components/ui.tsx]",
+    "tone=\"neutral\" is used where several of these sit together (the template list): one coloured chip among grey peers reads as \"why is this one different?\" rather than as a category. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a plain span; title is the only added attribute."
+  ],
+  "related": [
+    "badge"
+  ]
+}

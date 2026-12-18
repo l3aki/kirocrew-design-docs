@@ -1,0 +1,54 @@
+{
+  "name": "CardTitle",
+  "slug": "card-title",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "CardTitle",
+  "summary": "The h3 heading of a Card. Its size and spacing follow the surrounding CardFrameContext: compact inside a framed card, larger with a px-4 indent when the card is grouped.",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "...rest",
+      "type": "Omit<React.ComponentPropsWithoutRef<'h3'>, 'dangerouslySetInnerHTML'>",
+      "default": "",
+      "description": "Every native h3 attribute."
+    }
+  ],
+  "variants": [
+    {
+      "name": "framed",
+      "description": "text-sm font-semibold tracking-tight text-text-strong mb-3.5 flex items-center gap-2."
+    },
+    {
+      "name": "grouped",
+      "description": "text-base font-semibold text-text-strong mb-2 px-4 flex items-center gap-2; svg.lucide-inline children are hidden."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "In a grouped or grouped-wide frame, Card finds its CardTitle by element type and moves it above the box, so the heading must be a CardTitle (or sit in a flex items-center header row) to be lifted. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a native h3."
+  ],
+  "related": [
+    "card",
+    "panel-section-header"
+  ]
+}

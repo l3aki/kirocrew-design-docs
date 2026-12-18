@@ -1,0 +1,45 @@
+{
+  "name": "Input",
+  "slug": "input",
+  "category": "Forms",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Input",
+  "summary": "The themed single-line text input. It shares its field class string with Textarea.",
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "description": "Merged after the field classes with twMerge."
+    },
+    {
+      "name": "...props",
+      "type": "React.InputHTMLAttributes<HTMLInputElement>",
+      "default": "",
+      "description": "Every native input attribute. The ref is forwarded to the <input>."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "bg-bg-elevated, border-border, rounded-md, px-3 py-2, text-sm."
+    }
+  ],
+  "states": [
+    "default",
+    "focus-visible"
+  ],
+  "rules": [
+    "The classes are the shared FIELD_CLASS, also used by Textarea; focus uses the `focus-ring` class, which swaps the global outline for a border and glow. [src/components/ui.tsx] [src/styles/focus-and-state-cues.css]"
+  ],
+  "accessibility": [
+    "Renders a native <input>; no ARIA attributes are added."
+  ],
+  "related": [
+    "textarea",
+    "search-input"
+  ]
+}

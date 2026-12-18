@@ -1,0 +1,82 @@
+{
+  "name": "Btn",
+  "slug": "btn",
+  "category": "Buttons",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/Btn.stories.tsx"
+  ],
+  "symbol": "Btn",
+  "story": "src/stories/Btn.stories.tsx",
+  "summary": "The standard button. Outlined by default, with an accent-filled primary and a danger variant. A busy state marks an action the button started that is still running.",
+  "props": [
+    {
+      "name": "primary",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Accent fill. A disabled primary takes the muted surface (bg-bg-hover, text-muted), borderless, at 60% opacity."
+    },
+    {
+      "name": "danger",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Colours the label with text-danger unconditionally, not only on hover. Ignored when primary is set."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "An action this button started is still running. Sets aria-disabled, aria-busy and data-busy; the button stays in the tab order and swallows its own click."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "...rest",
+      "type": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+      "default": "",
+      "description": "Every native button attribute, including disabled and onClick."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Outlined, transparent fill, text-text label."
+    },
+    {
+      "name": "primary",
+      "description": "bg-accent with text-accent-fg on an accent border."
+    },
+    {
+      "name": "danger",
+      "description": "Transparent fill with a text-danger label; hover brings in the danger border and subtle danger fill."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled",
+    "busy"
+  ],
+  "rules": [
+    "`danger` colours the label unconditionally, not on `:hover`, because a touch viewport never produces hover and a destructive button would otherwise look like its neighbours. [src/components/ui.tsx]",
+    "`busy` is not `disabled`: a busy button keeps aria-disabled and aria-busy and stays in the tab order, while a truly unavailable button keeps native `disabled`. [src/components/ui.tsx]",
+    "A button can be blocked and busy at once, so the busy dimming mirrors the `disabled:*` opacity. [src/components/ui.tsx]",
+    "`busy-cue` is always in the class list, but its styles only match once `data-busy` is present, so a plain `aria-disabled` is untouched. [src/components/ui.tsx]",
+    "A row of peer buttons is capped at two. [src/stories/Btn.stories.tsx]"
+  ],
+  "accessibility": [
+    "Renders a native <button>.",
+    "While busy: aria-disabled=\"true\", aria-busy=\"true\", the button stays focusable, and a click is cancelled with preventDefault before onClick runs.",
+    "Native `disabled` is used for a button that is unavailable, not busy."
+  ],
+  "related": [
+    "send-btn",
+    "icon-button"
+  ]
+}

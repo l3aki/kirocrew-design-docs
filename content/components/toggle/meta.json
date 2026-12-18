@@ -1,0 +1,107 @@
+{
+  "name": "Toggle",
+  "slug": "toggle",
+  "category": "Forms",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/Toggle.stories.tsx"
+  ],
+  "symbol": "Toggle",
+  "story": "src/stories/Toggle.stories.tsx",
+  "summary": "A controlled on/off switch built on a real <button role=\"switch\">, so a <label> can be tied to it and the row around it needs no click handler.",
+  "props": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": "",
+      "description": "Required."
+    },
+    {
+      "name": "onChange",
+      "type": "(v: boolean) => void",
+      "default": "",
+      "description": "Required. Called with the flipped value on click, Space or Enter."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Dims the switch, sets aria-disabled and removes it from the tab order."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "The switch is writing its own change right now. It stays in the tab order and ignores presses, announced as aria-disabled and aria-busy. `busy` wins when both are set."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "undefined",
+      "description": "Rendered as aria-label."
+    },
+    {
+      "name": "describedBy",
+      "type": "string",
+      "default": "undefined",
+      "description": "Rendered as aria-describedby, tying a consequence the caller renders next to the switch into its accessible description."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": "undefined",
+      "description": "Lets a <label htmlFor> point at the switch, so a click on the label text presses it."
+    },
+    {
+      "name": "tone",
+      "type": "'accent' | 'muted'",
+      "default": "'accent'",
+      "description": "Colour of the on state: bg-accent or bg-border-strong."
+    },
+    {
+      "name": "data-ui-auto",
+      "type": "string",
+      "default": "undefined",
+      "description": "The build's auto-tier marker, put on the switch a guide points at."
+    },
+    {
+      "name": "data-ui-location",
+      "type": "string",
+      "default": "undefined",
+      "description": "A registered find_ui location, put on the switch."
+    }
+  ],
+  "variants": [
+    {
+      "name": "accent",
+      "description": "On is bg-accent, off is bg-border."
+    },
+    {
+      "name": "muted",
+      "description": "On is bg-border-strong, off is bg-border. The knob position still reads the state."
+    }
+  ],
+  "states": [
+    "on",
+    "off",
+    "disabled",
+    "busy"
+  ],
+  "rules": [
+    "`muted` is for a list of switches, where an accent fill on every row shouts and duplicates a state the row grouping already carries. Accent stays the default so a lone switch keeps its emphasis. [src/components/ui.tsx]",
+    "Busy keeps the tab stop so focus does not fall to the page while the write runs; a plain disabled switch is taken out of the tab order. [src/components/ui.tsx]",
+    "Key presses are handled on the button and their default stopped, so the native press-to-click does not flip the switch a second time. [src/components/ui.tsx]",
+    "A switch gets a haptic tap where the device can give one (phones); elsewhere it is a no-op. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "role=\"switch\" on a <button type=\"button\">, with aria-checked.",
+    "aria-disabled and aria-busy are set when disabled or busy, so a screen reader does not announce an inert switch as actionable.",
+    "tabIndex is -1 when disabled (and not busy), otherwise 0.",
+    "Space and Enter flip the switch."
+  ],
+  "related": [
+    "checkbox",
+    "segmented-control"
+  ]
+}

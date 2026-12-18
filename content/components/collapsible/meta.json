@@ -1,0 +1,31 @@
+{
+  "name": "Collapsible",
+  "slug": "collapsible",
+  "category": "Navigation and data",
+  "import": "src/components/ui/collapsible",
+  "sources": [
+    "src/components/ui/collapsible.tsx"
+  ],
+  "symbol": "Collapsible",
+  "summary": "shadcn/ui Collapsible (new-york): Radix Collapsible re-exported as is, as Collapsible, CollapsibleTrigger and CollapsibleContent. It adds no styling of its own.",
+  "props": [
+    {
+      "name": "...props",
+      "type": "Radix Collapsible props",
+      "default": "",
+      "description": "Passed straight through to Radix (open, defaultOpen, onOpenChange, disabled, asChild, forceMount)."
+    }
+  ],
+  "variants": [],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "rules": [
+    "Radix Collapsible as is: no classes and no props are added in this file. [src/components/ui/collapsible.tsx]"
+  ],
+  "accessibility": [
+    "Radix sets aria-expanded and aria-controls on the trigger and data-state on the root, trigger and content."
+  ],
+  "related": []
+}

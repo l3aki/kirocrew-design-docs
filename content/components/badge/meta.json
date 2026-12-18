@@ -1,0 +1,75 @@
+{
+  "name": "Badge",
+  "slug": "badge",
+  "category": "Feedback",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/Badge.stories.tsx"
+  ],
+  "symbol": "Badge",
+  "story": "src/stories/Badge.stories.tsx",
+  "summary": "A pill-shaped, non-interactive status label in one of five tones.",
+  "props": [
+    {
+      "name": "variant",
+      "type": "'ok' | 'err' | 'warn' | 'aim' | 'muted'",
+      "default": "",
+      "description": "Required. Picks the tone."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Required. The label."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "...rest",
+      "type": "Omit<React.ComponentPropsWithoutRef<'span'>, 'children' | 'dangerouslySetInnerHTML'>",
+      "default": "",
+      "description": "Every native span attribute."
+    }
+  ],
+  "variants": [
+    {
+      "name": "ok",
+      "description": "bg-ok-subtle text-ok-text."
+    },
+    {
+      "name": "err",
+      "description": "bg-danger-subtle text-danger-text."
+    },
+    {
+      "name": "warn",
+      "description": "bg-warn-subtle text-warn-text. Also what any unrecognised variant resolves to."
+    },
+    {
+      "name": "aim",
+      "description": "bg-aim-subtle text-aim."
+    },
+    {
+      "name": "muted",
+      "description": "bg-[var(--bg-hover)] text-[var(--muted)]."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "A Badge is a non-interactive status label, so it has no hover transform: growing it under the cursor announced an affordance that is not there. [src/components/ui.tsx]",
+    "The AllVariants story shows every status tone next to each other, so a palette can be checked in one glance. [src/stories/Badge.stories.tsx]"
+  ],
+  "accessibility": [
+    "Renders a plain span with no role or aria attributes."
+  ],
+  "related": [
+    "source-badge",
+    "page-header"
+  ]
+}

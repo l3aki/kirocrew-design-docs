@@ -1,0 +1,79 @@
+{
+  "name": "Table",
+  "slug": "table",
+  "category": "Navigation and data",
+  "import": "src/components/ui/table",
+  "sources": [
+    "src/components/ui/table.tsx"
+  ],
+  "symbol": "Table",
+  "summary": "shadcn/ui table at upstream typography and spacing, with the colours re-pointed at this repo's tokens. Pure markup plus cn(): a scroll wrapper, table, header, body, footer, row, head cell, cell and caption.",
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with cn on every part. On Table it lands on the table element, not the wrapper."
+    },
+    {
+      "name": "...props",
+      "type": "native element attributes",
+      "default": "",
+      "description": "Table, TableHeader, TableBody, TableFooter, TableRow and TableCaption take their native HTML attributes; TableHead and TableCell take th and td attributes."
+    }
+  ],
+  "variants": [
+    {
+      "name": "Table",
+      "description": "A relative w-full overflow-x-auto div around a w-full caption-bottom text-sm table."
+    },
+    {
+      "name": "TableHeader",
+      "description": "Bottom border on its rows."
+    },
+    {
+      "name": "TableBody",
+      "description": "No border on the last row."
+    },
+    {
+      "name": "TableFooter",
+      "description": "Top border, bg-bg-elevated, font-medium."
+    },
+    {
+      "name": "TableRow",
+      "description": "Bottom border, hover and selected fill."
+    },
+    {
+      "name": "TableHead",
+      "description": "h-10, px-2, left aligned, font-medium text-text-strong."
+    },
+    {
+      "name": "TableCell",
+      "description": "p-2, align-middle."
+    },
+    {
+      "name": "TableCaption",
+      "description": "mt-4 text-sm text-muted."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected"
+  ],
+  "rules": [
+    "Only the colours are re-pointed at this repo's tokens: text-foreground to text-text-strong, text-muted-foreground to text-muted, hover:bg-muted/50 and selected bg-muted to bg-bg-hover, footer bg-muted/50 to bg-bg-elevated, border to border-border. [src/components/ui/table.tsx]",
+    "whitespace-nowrap on TableHead and TableCell is a behavioural choice: a cell never wraps, and a wide table scrolls horizontally in the wrapper. [src/components/ui/table.tsx]",
+    "A checkbox column keeps upstream's pr-0 and a 2px optical translate. [src/components/ui/table.tsx]",
+    "A caller that marks a row data-state=\"selected\" gets the selected background without a hand-rolled class. [src/components/ui/table.tsx]",
+    "There is no Radix primitive behind a table, so it adds no dependency. [src/components/ui/table.tsx]"
+  ],
+  "accessibility": [
+    "Renders native table, thead, tbody, tfoot, tr, th, td and caption elements.",
+    "Nothing is added beyond the native semantics; scope and aria attributes pass through props."
+  ],
+  "related": [
+    "card",
+    "checkbox"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "name": "Slider",
+  "slug": "slider",
+  "category": "Forms",
+  "import": "src/components/ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/Slider.stories.tsx"
+  ],
+  "symbol": "Slider",
+  "story": "src/stories/Slider.stories.tsx",
+  "summary": "A macOS-style range slider with an accent fill, a circular knob and optional step ticks. Fully custom rather than <input type=\"range\">, for precise theming. Controlled: pass `value` and `onChange`.",
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "",
+      "description": "Required."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "default": "",
+      "description": "Required."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Snap increment. Discrete tick marks render automatically for small, even step counts."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Dims the slider to 40% and removes it from the tab order."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "undefined",
+      "description": "Label shown above the track, left-aligned."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Show the numeric value above the track, right-aligned."
+    },
+    {
+      "name": "formatValue",
+      "type": "(v: number) => string",
+      "default": "undefined",
+      "description": "Custom formatter for the displayed and announced value (e.g. v => `${v}%`)."
+    },
+    {
+      "name": "unsetLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "Set while no value is in force, such as a level a model picks for itself: shown and announced instead of the value, with the knob and fill faded out."
+    },
+    {
+      "name": "ticks",
+      "type": "boolean",
+      "default": "auto",
+      "description": "Force tick marks on or off. Defaults to auto (on when there are 2 to 40 even steps)."
+    },
+    {
+      "name": "emphasizeMax",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "When true, the knob pulses an accent halo while parked at the max notch."
+    },
+    {
+      "name": "markerValue",
+      "type": "number",
+      "default": "undefined",
+      "description": "Independent reference marker on the same axis, such as a configured default."
+    },
+    {
+      "name": "markerLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "Visible and accessible label for markerValue."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "description": "Appended to the outer container."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "label",
+      "description": "Accessible name; falls back to `label`."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": "undefined",
+      "description": "Id of a description the slider reads out after its name, such as why it is disabled. A `title` on a wrapper reaches only a hovering pointer."
+    }
+  ],
+  "variants": [
+    {
+      "name": "continuous",
+      "description": "Many or fine steps: no ticks, the knob tracks the pointer 1:1."
+    },
+    {
+      "name": "discrete",
+      "description": "2 to 40 even steps: ticks on the bar and below it, and the knob springs to each notch."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "unset"
+  ],
+  "rules": [
+    "The track is the single interactive control; the knob is decorative (aria-hidden). [src/components/ui.tsx]",
+    "The track uses `outline-hidden` on purpose: the knob carries the focus cue (`group-focus-visible:ring-2`), which points at the current value instead of boxing the whole track. [src/components/ui.tsx]",
+    "Knob centre, fill end and every tick use the same travel formula, so they line up and the knob stays fully inside the track at both ends. [src/components/ui.tsx]",
+    "The knob darkens its border on `group-hover` rather than deepening its shadow, because `animate` owns boxShadow as an inline style. [src/components/ui.tsx]",
+    "A discrete slider springs to each notch while dragging; a continuous one jumps to the pointer with no lag. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "The track has role=\"slider\" with aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext and aria-orientation=\"horizontal\".",
+    "aria-label is `aria-label` or `label`; aria-describedby is passed through.",
+    "aria-disabled=\"true\" and tabindex -1 when disabled, otherwise tabindex 0.",
+    "Keyboard: arrows move by one step, Shift+arrow or PageUp/PageDown by ten steps, Home and End jump to min and max.",
+    "Pointer: drag, or click to seek; pressing focuses the track."
+  ],
+  "related": [
+    "toggle",
+    "segmented-control"
+  ]
+}

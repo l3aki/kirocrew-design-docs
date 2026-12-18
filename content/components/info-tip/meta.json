@@ -1,0 +1,61 @@
+{
+  "name": "InfoTip",
+  "slug": "info-tip",
+  "category": "Feedback",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/InfoTip.tsx"
+  ],
+  "symbol": "InfoTip",
+  "summary": "A small info glyph that reveals a help tip on hover, focus or tap. One pattern for every surface.",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "",
+      "description": "The tip text."
+    },
+    {
+      "name": "placement",
+      "type": "'auto' | 'top'",
+      "default": "'auto'",
+      "description": "auto places the bubble beside the glyph. top places it above the glyph, bottom-anchored and started just left of it, with a pointer; it falls below only when above cannot fit a readable bubble and below has more room."
+    }
+  ],
+  "variants": [
+    {
+      "name": "auto",
+      "description": "Bubble beside the glyph, flipped left when it would run off the right edge."
+    },
+    {
+      "name": "top",
+      "description": "Bubble above the glyph with a rotated-square pointer."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "pinned"
+  ],
+  "rules": [
+    "Mouse: resting on the glyph for 150 ms shows the tip, which holds while the pointer is on the glyph or the bubble; leaving both hides it after an equal 150 ms grace. A pointer that merely crosses the glyph never opens it. [src/components/InfoTip.tsx]",
+    "Keyboard: focus shows it at once; while open, the arrow and Page keys, Home and End scroll a long tip without moving focus; Escape or blur hides it. [src/components/InfoTip.tsx]",
+    "Touch: a tap pins it, another tap or a tap elsewhere unpins it. A pinned tip closes on a pointer down outside it, focus leaving it, or Escape. [src/components/InfoTip.tsx]",
+    "The accessible name is a short generic phrase and the tip text is the description, so a paragraph-length name never collides with real actions whose labels appear in that prose. [src/components/InfoTip.tsx]",
+    "The title is emptied, not removed, while the tip shows, so a titled ancestor's tooltip cannot appear beside the bubble. [src/components/InfoTip.tsx]",
+    "The button is type=\"button\" so it never submits an enclosing form. [src/components/InfoTip.tsx]",
+    "The bubble is capped to the room on its side of the glyph (at most 60% of the viewport and 480px) and scrolls past that; it is portal-rendered to escape overflow clipping. [src/components/InfoTip.tsx]",
+    "The accessible name comes from the i18n key components.infoTip.more_information; the English catalog is not vendored, so the specimen uses a plain reading of it. [src/components/InfoTip.tsx]"
+  ],
+  "accessibility": [
+    "A native button with aria-label from an i18n key, aria-expanded, and aria-describedby pointing at the bubble while it is open.",
+    "The bubble has role=\"tooltip\"; the glyph icon and the placement pointer are aria-hidden.",
+    "Escape closes an open tip from anywhere (WCAG 2.1 SC 1.4.13), through the overlay layer of the Escape stack.",
+    "Closed, the tip text is on title so the help is attached whether or not the bubble is open."
+  ],
+  "related": [
+    "stat-card",
+    "icon-button"
+  ]
+}

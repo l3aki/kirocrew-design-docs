@@ -1,0 +1,108 @@
+{
+  "name": "ContextMenu",
+  "slug": "context-menu",
+  "category": "Overlays",
+  "import": "src/components/ui/context-menu",
+  "sources": [
+    "src/components/ui/context-menu.tsx"
+  ],
+  "symbol": "ContextMenu",
+  "summary": "Radix ContextMenu themed like DropdownMenu. It opens on a right-click, so no caller drives it and open is not accepted. ContextMenuStableTrigger builds the menu tree once for a trigger that is rebuilt on every render.",
+  "props": [
+    {
+      "name": "ContextMenu.modal",
+      "type": "boolean",
+      "default": "true",
+      "description": ""
+    },
+    {
+      "name": "ContextMenu.onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "ContextMenu...rest",
+      "type": "Omit<Radix Root props, 'open'>",
+      "default": "",
+      "description": "open is deliberately not accepted."
+    },
+    {
+      "name": "ContextMenuStableTrigger.children",
+      "type": "React.ReactElement",
+      "default": "",
+      "description": "The trigger element."
+    },
+    {
+      "name": "ContextMenuStableTrigger.content",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "The menu content; pass a referentially stable element."
+    },
+    {
+      "name": "ContextMenuStableTrigger.disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "The trigger's own disabled, e.g. a draggable row's drag state."
+    },
+    {
+      "name": "ContextMenuItem.inset",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Adds pl-8."
+    },
+    {
+      "name": "ContextMenuItem.offline",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Dims a row whose action needs a live gateway with text-muted opacity-40, composed after className."
+    },
+    {
+      "name": "ContextMenuSubTrigger.inset",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Adds pl-8."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged with cn on Content, Item, RadioItem, Separator, Label, SubTrigger and SubContent."
+    }
+  ],
+  "variants": [
+    {
+      "name": "Item",
+      "description": "Default row; inset and offline modify it."
+    },
+    {
+      "name": "RadioItem",
+      "description": "Default row marking the option in effect."
+    }
+  ],
+  "states": [
+    "open",
+    "focus",
+    "disabled",
+    "offline",
+    "checked",
+    "sub trigger open"
+  ],
+  "rules": [
+    "A context menu opens on a right-click, so no caller drives it: open is deliberately not accepted. [src/components/ui/context-menu.tsx]",
+    "An open modal menu closes when a file drag from outside the page enters the window. [src/components/ui/context-menu.tsx]",
+    "The offline dim is the same prop, weight and composition order as DropdownMenuItem, because one caller renders one list of rows through either family. [src/components/ui/context-menu.tsx]",
+    "The content has entry animation only: an exit animation would make an immediate re-open (a right-click elsewhere) a no-op for its duration. [src/components/ui/context-menu.tsx]",
+    "ContextMenuStableTrigger needs a referentially stable content; a new element on every render rebuilds the tree each time. [src/components/ui/context-menu.tsx]",
+    "On touch, a submenu renders inline beneath its trigger. [src/components/ui/context-menu.tsx]",
+    "This file defines no checkbox item, shortcut or segment and tile radio rows, so none are shown. [src/components/ui/context-menu.tsx]"
+  ],
+  "accessibility": [
+    "Radix supplies role=\"menu\", role=\"menuitem\", role=\"menuitemradio\" with aria-checked, role=\"separator\" and role=\"group\", plus data-state, data-side, data-align and data-orientation.",
+    "Offline rows stay focusable and aria-disabled."
+  ],
+  "related": [
+    "dropdown-menu",
+    "popover"
+  ]
+}

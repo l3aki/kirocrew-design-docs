@@ -1,0 +1,110 @@
+{
+  "name": "StatCard",
+  "slug": "stat-card",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/styles/scrollbars-and-touch-hit.css",
+    "src/styles/focus-and-state-cues.css"
+  ],
+  "symbol": "StatCard",
+  "summary": "A summary tile with an uppercase label and a large value. A missing value shows a skeleton bar; passing onClick makes it a keyboard-accessible button.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "Uppercase caption above the value."
+    },
+    {
+      "name": "value",
+      "type": "string | number | null",
+      "default": "undefined",
+      "description": "Undefined or null renders the loading skeleton."
+    },
+    {
+      "name": "accent",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Colours the value text-accent. Wins over colorClass."
+    },
+    {
+      "name": "colorClass",
+      "type": "string",
+      "default": "undefined",
+      "description": "Class for the value colour when accent is not set."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "undefined",
+      "description": "animation-delay in ms, set as an inline style."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Makes the card a button: role, tabIndex, Enter/Space handling, pointer cursor and hover lift."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Accent border and ring."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined",
+      "description": "Renders an InfoTip with this text beside the label."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "...rest",
+      "type": "Omit<React.ComponentPropsWithoutRef<'div'>, 'title' | 'onClick' | 'dangerouslySetInnerHTML'>",
+      "default": "",
+      "description": "A caller data-testid overrides the default data-testid=\"stat-card\"."
+    }
+  ],
+  "variants": [
+    {
+      "name": "value",
+      "description": "Label and value on a bordered bg-card tile."
+    },
+    {
+      "name": "accent",
+      "description": "Value in text-accent."
+    },
+    {
+      "name": "loading",
+      "description": "A skeleton h-7 w-16 bar in place of the value."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "clickable",
+    "loading"
+  ],
+  "rules": [
+    "role, tabIndex and onKeyDown are all applied together with onClick, so the card is fully keyboard-accessible whenever it is interactive. [src/components/ui.tsx]",
+    "The hover lift and the pointer cursor ride on onClick: a summary card that lit up under the cursor read as a target with nothing behind it. [src/components/ui.tsx]",
+    "The default data-testid is placed before ...rest so a consumer can override it with a more specific id. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "With onClick: role=\"button\", tabIndex={0}; Enter and Space call preventDefault and then onClick.",
+    "Without onClick the card has no role and is not focusable."
+  ],
+  "related": [
+    "card",
+    "skeleton",
+    "info-tip"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "PageHeader",
+  "slug": "page-header",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/PageHeader.stories.tsx"
+  ],
+  "symbol": "PageHeader",
+  "story": "src/stories/PageHeader.stories.tsx",
+  "summary": "The page title row: a large title with an optional subtitle on the left and an optional group of actions on the right.",
+  "props": [
+    {
+      "name": "title",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "A string or any node."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "undefined",
+      "description": "Muted line under the title."
+    },
+    {
+      "name": "actions",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Right-aligned group, wrapping allowed."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Title and subtitle."
+    },
+    {
+      "name": "title only",
+      "description": "No subtitle."
+    },
+    {
+      "name": "with actions",
+      "description": "Controls on the right, flex items-center gap-2.5."
+    },
+    {
+      "name": "rich title",
+      "description": "A node as title, such as text with a Badge."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "The gutter is 16px below md, the same as the page content container, so the title shares its left edge with the cards and rows it labels; the title belongs to the content, not to the chrome above it. [src/components/ui.tsx]",
+    "Header actions cap at two controls, so the right edge stays scannable. [src/stories/PageHeader.stories.tsx]"
+  ],
+  "accessibility": [
+    "The title and subtitle are plain divs, not a heading element; the code adds no role or aria attributes."
+  ],
+  "related": [
+    "panel-section-header",
+    "card-title",
+    "badge"
+  ]
+}

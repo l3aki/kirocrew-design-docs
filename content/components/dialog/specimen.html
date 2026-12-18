@@ -1,0 +1,41 @@
+<figure data-label="Header, body and footer" data-note="DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter" data-frame="contain">
+<div aria-hidden="true" style="height:320px"></div>
+<div data-state="open" class="fixed inset-0 z-[100] bg-bg/60 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0" style="pointer-events: auto;"></div>
+<div role="dialog" id="dialog-a" aria-labelledby="dialog-a-title" data-state="open" tabindex="-1" class="fixed left-1/2 top-1/2 z-[101] flex w-[calc(100%-max(4rem,var(--safe-area-x)+var(--safe-area-x)))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl outline-hidden duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95" style="pointer-events: auto; max-width: 480px; max-height: 90vh;">
+  <div class="flex shrink-0 items-center gap-3 border-b border-border px-5 py-3 pr-12">
+    <h2 id="dialog-a-title" class="min-w-0 truncate text-[15px] font-semibold text-text-strong">Example settings</h2>
+  </div>
+  <div class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-4">
+    <p id="dialog-a-description" class="text-[12px] leading-relaxed text-muted">A short description of what this dialog changes.</p>
+    <p>Body content. The body is the part that scrolls.</p>
+  </div>
+  <div class="flex shrink-0 items-center justify-end gap-2 border-t border-border bg-bg-accent px-5 py-3"><button type="button" class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed border-border bg-transparent text-text hover:border-border-strong hover:bg-bg-hover disabled:opacity-30">Cancel</button><button type="button" class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed busy-cue-primary bg-accent text-accent-fg border-accent hover:bg-accent-hover hover:shadow-[0_0_12px_var(--accent-glow)] disabled:bg-bg-hover disabled:text-muted disabled:border-transparent disabled:shadow-none disabled:opacity-60">Save</button></div>
+  <button type="button" aria-label="Close" class="absolute right-4 top-3 rounded-md p-1.5 text-muted transition-colors hover:bg-bg-hover hover:text-text focus-ring"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+</div>
+</figure>
+<figure data-label="hideClose" data-note="hideClose removes the built-in close button" data-frame="contain">
+<div aria-hidden="true" style="height:320px"></div>
+<div data-state="open" class="fixed inset-0 z-[100] bg-bg/60 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0" style="pointer-events: auto;"></div>
+<div role="dialog" id="dialog-b" aria-labelledby="dialog-b-title" data-state="open" tabindex="-1" class="fixed left-1/2 top-1/2 z-[101] flex w-[calc(100%-max(4rem,var(--safe-area-x)+var(--safe-area-x)))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl outline-hidden duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95" style="pointer-events: auto; max-width: 480px; max-height: 90vh;">
+  <div class="flex shrink-0 items-center gap-3 border-b border-border px-5 py-3 pr-12">
+    <h2 id="dialog-b-title" class="min-w-0 truncate text-[15px] font-semibold text-text-strong">Example confirm</h2>
+  </div>
+  <div class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-4">
+    <p>The caller renders its own close control.</p>
+  </div>
+  <div class="flex shrink-0 items-center justify-end gap-2 border-t border-border bg-bg-accent px-5 py-3"><button type="button" class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed border-border bg-transparent text-text hover:border-border-strong hover:bg-bg-hover disabled:opacity-30">Close</button></div>
+</div>
+</figure>
+<figure data-label="No footer" data-frame="contain">
+<div aria-hidden="true" style="height:320px"></div>
+<div data-state="open" class="fixed inset-0 z-[100] bg-bg/60 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0" style="pointer-events: auto;"></div>
+<div role="dialog" id="dialog-c" aria-labelledby="dialog-c-title" data-state="open" tabindex="-1" class="fixed left-1/2 top-1/2 z-[101] flex w-[calc(100%-max(4rem,var(--safe-area-x)+var(--safe-area-x)))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl outline-hidden duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95" style="pointer-events: auto; max-width: 480px; max-height: 90vh;">
+  <div class="flex shrink-0 items-center gap-3 border-b border-border px-5 py-3 pr-12">
+    <h2 id="dialog-c-title" class="min-w-0 truncate text-[15px] font-semibold text-text-strong">Example details</h2>
+  </div>
+  <div class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-4">
+    <p>Content without a footer strip.</p>
+  </div>
+  <button type="button" aria-label="Close" class="absolute right-4 top-3 rounded-md p-1.5 text-muted transition-colors hover:bg-bg-hover hover:text-text focus-ring"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+</div>
+</figure>

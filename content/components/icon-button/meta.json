@@ -1,0 +1,86 @@
+{
+  "name": "IconButton",
+  "slug": "icon-button",
+  "category": "Buttons",
+  "import": "src/components/ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "IconButton",
+  "summary": "A single square icon button. `variant` sets the hover colour. With no `title`, hovering or focusing it shows its aria-label in an InstantTip.",
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "",
+      "description": "Required. Shown as a hint on hover or focus when no title is passed."
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'accent' | 'danger' | 'active'",
+      "default": "'default'",
+      "description": "Sets the colour classes."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined",
+      "description": "A caller that passes title keeps the native tooltip instead of the InstantTip hint."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Native disabled attribute; aria-disabled has the same effect on the hint."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "...rest",
+      "type": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'>",
+      "default": "",
+      "description": "Other native button attributes."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "text-muted; hover text-text on bg-bg-hover."
+    },
+    {
+      "name": "accent",
+      "description": "text-muted; hover text-accent on bg-bg-hover."
+    },
+    {
+      "name": "danger",
+      "description": "text-muted; hover text-danger-text on bg-danger-subtle."
+    },
+    {
+      "name": "active",
+      "description": "text-accent at rest; hover bg-bg-hover."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "disabled"
+  ],
+  "rules": [
+    "Several callers pass `title` to say more than the label does, so a passed title keeps the native tooltip. [src/components/ui.tsx]",
+    "A disabled one (`disabled` or `aria-disabled`) shows no hint, and an open hint closes when it turns disabled: the name of a control that cannot be pressed gives the person nothing to act on. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a <button type=\"button\">.",
+    "aria-label is a required prop.",
+    "The label is shown in an InstantTip on hover or focus, unless title is set or the button is disabled."
+  ],
+  "related": [
+    "icon-button-group",
+    "btn"
+  ]
+}

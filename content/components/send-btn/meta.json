@@ -1,0 +1,80 @@
+{
+  "name": "SendBtn",
+  "slug": "send-btn",
+  "category": "Buttons",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "SendBtn",
+  "summary": "The accent-filled primary action button, with a sweep effect on hover. Takes the same busy and disabled split as Btn.",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Required."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "An action this button started is still running. Sets aria-disabled and aria-busy, keeps the button in the tab order and swallows its own press."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Native disabled attribute."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "default": "undefined",
+      "description": "Not called while busy."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "...rest",
+      "type": "Omit<React.ComponentPropsWithoutRef<'button'>, 'children' | 'dangerouslySetInnerHTML'>",
+      "default": "",
+      "description": "Other native button attributes."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "bg-accent, text-accent-fg, rounded-lg, text-sm font-semibold."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "disabled",
+    "busy"
+  ],
+  "rules": [
+    "The height is `min-h-9`, not `h-9`: a fixed height clips a label that wraps, and the labels are translated into 12 languages. [src/components/ui.tsx]",
+    "A busy SendBtn reads as the same greyed, borderless muted surface as a disabled one, not a faded accent. [src/components/ui.tsx]",
+    "SendBtn is the primary action; Btn is for secondary actions. [docs/frontend-conventions.md]"
+  ],
+  "accessibility": [
+    "Renders a native <button>.",
+    "While busy: aria-disabled=\"true\" and aria-busy=\"true\", stays in the tab order, and the click is cancelled with preventDefault before onClick runs."
+  ],
+  "related": [
+    "btn",
+    "icon-button"
+  ]
+}

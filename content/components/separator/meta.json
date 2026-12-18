@@ -1,0 +1,53 @@
+{
+  "name": "Separator",
+  "slug": "separator",
+  "category": "Navigation and data",
+  "import": "src/components/ui/separator",
+  "sources": [
+    "src/components/ui/separator.tsx"
+  ],
+  "symbol": "Separator",
+  "summary": "shadcn/ui Separator (new-york) over Radix Separator, on this theme's tokens: a 1px line in bg-border, horizontal or vertical.",
+  "props": [
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "description": "horizontal is h-px w-full; vertical is h-full w-px."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "default": "true",
+      "description": "Passed to Radix. Decorative separators carry role=\"none\"; otherwise role=\"separator\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged last with cn."
+    }
+  ],
+  "variants": [
+    {
+      "name": "horizontal",
+      "description": "shrink-0 bg-border h-px w-full."
+    },
+    {
+      "name": "vertical",
+      "description": "shrink-0 bg-border h-full w-px."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "decorative defaults to true, so a separator is hidden from assistive tech unless the caller sets decorative={false}. [src/components/ui/separator.tsx]"
+  ],
+  "accessibility": [
+    "Radix renders role=\"none\" when decorative and role=\"separator\" otherwise, with data-orientation."
+  ],
+  "related": [
+    "dropdown-menu"
+  ]
+}

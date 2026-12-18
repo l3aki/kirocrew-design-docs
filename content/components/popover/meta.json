@@ -1,0 +1,89 @@
+{
+  "name": "Popover",
+  "slug": "popover",
+  "category": "Overlays",
+  "import": "src/components/ui/popover",
+  "sources": [
+    "src/components/ui/popover.tsx"
+  ],
+  "symbol": "Popover",
+  "summary": "Radix Popover themed to this repo's tokens, with a guide reveal scope and probe. PopoverContent comes in a padded default card and a list variant for pickers, and portals into the owning pane's overlay root.",
+  "props": [
+    {
+      "name": "Popover.guideScope",
+      "type": "GuideRevealScopeId",
+      "default": "undefined",
+      "description": "The compiled reveal scope this popover is (menu:<trigger location id>). Reports open or closed to a running guide. Reporting only."
+    },
+    {
+      "name": "Popover.guideProbe",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether a guide's ui.find probe may open this popover. Left unset, it may exactly when the popover is uncontrolled with no onOpenChange."
+    },
+    {
+      "name": "Popover.modal",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Honoured only inside a Radix dialog; elsewhere the popover is never modal."
+    },
+    {
+      "name": "Popover.open / defaultOpen / onOpenChange",
+      "type": "Radix Root props",
+      "default": "",
+      "description": "The wrapper always holds the open state itself."
+    },
+    {
+      "name": "PopoverContent.variant",
+      "type": "'default' | 'list'",
+      "default": "'default'",
+      "description": "default is the padded card; list is a picker list."
+    },
+    {
+      "name": "PopoverContent.align",
+      "type": "'start' | 'center' | 'end'",
+      "default": "'center'",
+      "description": ""
+    },
+    {
+      "name": "PopoverContent.sideOffset",
+      "type": "number",
+      "default": "4",
+      "description": ""
+    },
+    {
+      "name": "PopoverContent.className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged last with cn."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "rounded-md p-4 shadow-md."
+    },
+    {
+      "name": "list",
+      "description": "rounded-2xl p-1.5 shadow-lg."
+    }
+  ],
+  "states": [
+    "open"
+  ],
+  "rules": [
+    "A popover can hold unsaved input and work in flight, so a Crew switch hides it rather than closing it, and a key or click aimed at the Crew in front cannot dismiss it meanwhile. [src/components/ui/popover.tsx]",
+    "Modal only inside a Radix dialog: elsewhere a modal popover would lock the page, and keep it locked behind a remote Crew. [src/components/ui/popover.tsx]",
+    "The content has entry animation only: an exit animation would make a re-click on the trigger a no-op for its whole duration. [src/components/ui/popover.tsx]",
+    "The list variant exists so a list caller does not restyle the primitive from outside. [src/components/ui/popover.tsx]"
+  ],
+  "accessibility": [
+    "Radix puts role=\"dialog\" on the content and sets data-state, data-side and data-align.",
+    "Radix handles Escape and outside interaction; the content is focusable (tabindex -1)."
+  ],
+  "related": [
+    "dropdown-menu",
+    "dialog",
+    "info-tip"
+  ]
+}

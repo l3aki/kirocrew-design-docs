@@ -1,0 +1,44 @@
+{
+  "name": "SearchInput",
+  "slug": "search-input",
+  "category": "Forms",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "SearchInput",
+  "summary": "A text input with a magnifier icon on the left, wrapped in a relative container.",
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "description": "Applied to the wrapping <div>, not to the <input>."
+    },
+    {
+      "name": "...props",
+      "type": "React.InputHTMLAttributes<HTMLInputElement>",
+      "default": "",
+      "description": "Spread onto the <input>."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "pl-7 to clear the icon, py-1.5, text-[13px], placeholder at 50% muted."
+    }
+  ],
+  "states": [
+    "default",
+    "focus-visible"
+  ],
+  "rules": [
+    "Unlike Input, className is not merged with twMerge and does not reach the <input>. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "The magnifier is an inline <svg> with pointer-events-none and no ARIA attributes."
+  ],
+  "related": [
+    "input"
+  ]
+}

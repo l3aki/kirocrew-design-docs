@@ -1,0 +1,161 @@
+{
+  "name": "Modal",
+  "slug": "modal",
+  "category": "Overlays",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/Modal.tsx",
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Modal",
+  "summary": "The hand-rolled centred dialog: a blurred backdrop, a rounded panel with a header (title, optional actions, close button), a scrolling body and an optional footer. It owns its focus trap, Escape handling and body scroll lock.",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "",
+      "description": "Whether the modal is open."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": "",
+      "description": "Called when the modal should close (backdrop click, Escape, or X button)."
+    },
+    {
+      "name": "title",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Modal title displayed in the header."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "Explicit accessible dialog name. Left unset, the dialog is named by its rendered title via aria-labelledby."
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Optional content pinned at the bottom of the modal."
+    },
+    {
+      "name": "headerActions",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Optional actions rendered in the header, right side, before the close button."
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "default": "640",
+      "description": "Max width of the modal in px."
+    },
+    {
+      "name": "layer",
+      "type": "'dialog' | 'top'",
+      "default": "'dialog'",
+      "description": "Stacking layer. 'top' paints above the full-screen overlays (z-[9999]), for a confirm those shells raise themselves."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "default": "undefined",
+      "description": "Fixed height (e.g. '70vh'). If not set, the modal sizes to content up to max-h-[90vh]."
+    },
+    {
+      "name": "layoutId",
+      "type": "string",
+      "default": "undefined",
+      "description": "Framer Motion layoutId for the card-to-modal expand animation. When set, the modal morphs from a matching layoutId element instead of using scale+opacity."
+    },
+    {
+      "name": "guardAccidentalDismiss",
+      "type": "boolean",
+      "default": "false",
+      "description": "Ignores the accidental dismissal paths (backdrop click, Escape). The X button and a caller-rendered footer Cancel still close."
+    },
+    {
+      "name": "dismissDisabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Refuses every dismissal path (X button, Escape, backdrop) and renders the X disabled."
+    },
+    {
+      "name": "interactionDisabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Removes the dialog from focus and pointer input while a nested portaled dialog is the active layer. Swaps pointer-events-auto for pointer-events-none on the panel and sets aria-hidden."
+    },
+    {
+      "name": "guideTrustRoot",
+      "type": "boolean",
+      "default": "false",
+      "description": "Marks a dialog that decides what the agent may do (a trust or approval prompt) so a guide never points at or resolves a control inside it."
+    },
+    {
+      "name": "returnFocusTo",
+      "type": "React.RefObject<HTMLElement | null>",
+      "default": "undefined",
+      "description": "Where focus goes on close, for a modal a Radix menu item opened."
+    },
+    {
+      "name": "backdropBlur",
+      "type": "boolean",
+      "default": "true",
+      "description": "Blur the page behind the backdrop. Off omits the backdrop-blur-md class."
+    },
+    {
+      "name": "deferInitialFocus",
+      "type": "boolean",
+      "default": "false",
+      "description": "Move focus into the dialog a frame after it opens, so the opening tap paints first."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Modal content."
+    }
+  ],
+  "variants": [
+    {
+      "name": "layer: dialog",
+      "description": "Backdrop at z-[100], panel layer at z-[101]."
+    },
+    {
+      "name": "layer: top",
+      "description": "Backdrop at z-[10000], panel layer at z-[10001]."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "disabled",
+    "dismissDisabled",
+    "interactionDisabled"
+  ],
+  "rules": [
+    "ModalDialog is mounted only while the modal is open, which is what makes the shared focus trap correct. [src/components/Modal.tsx]",
+    "The body is skipped entirely when the caller renders nothing, so a footer-only dialog shows no empty padded band between header and footer. [src/components/Modal.tsx]",
+    "Escape stays on a bubble-phase window listener so a nested layer can consume it with preventDefault; every other key is stopped at the panel so page shortcuts cannot fire while the user types. [src/components/Modal.tsx]",
+    "Set guardAccidentalDismiss while the modal holds unsaved input, so grazing the backdrop cannot discard a part-filled form. [src/components/Modal.tsx]",
+    "Set dismissDisabled while a write the modal owns is in flight: a dismissal mid-write unmounts the modal and a late rejection has nowhere to render. [src/components/Modal.tsx]",
+    "Modal portals to the body-level overlay root, because fixed positioning does not escape an ancestor clip-path, transform or filter. [src/components/Modal.tsx]",
+    "Specimens here build the footer buttons from the Btn classes in src/components/ui.tsx; the footer content is the caller's. [src/components/Modal.tsx]"
+  ],
+  "accessibility": [
+    "The panel has role=\"dialog\", aria-modal=\"true\" and tabIndex -1.",
+    "Named by aria-labelledby pointing at the title span, or by aria-label when ariaLabel is passed (aria-labelledby is then dropped).",
+    "The close button has an aria-label from the components.modal.close translation key; the specimens show it as \"Close\".",
+    "Focus moves in on open, returns on close, and Tab and Shift+Tab are trapped (useDialogFocusTrap).",
+    "Escape closes the modal unless an IME owns it or a nested layer already prevented it.",
+    "The document body gets overflow hidden while the modal is open."
+  ],
+  "related": [
+    "dialog",
+    "popover",
+    "btn"
+  ]
+}

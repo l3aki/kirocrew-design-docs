@@ -1,0 +1,51 @@
+{
+  "name": "Textarea",
+  "slug": "textarea",
+  "category": "Forms",
+  "import": "src/components/ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Textarea",
+  "summary": "Input for text that may hold line breaks, which an <input> drops. It grows with its text, wrapped lines included, up to 200px, then scrolls.",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Required; the textarea is controlled."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "description": "Merged after the field classes and resize-none with twMerge."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'value'>",
+      "default": "",
+      "description": "Other native textarea attributes."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "The Input field classes plus resize-none, rows={1}."
+    }
+  ],
+  "states": [
+    "default",
+    "focus-visible"
+  ],
+  "rules": [
+    "Editing stored multi-line text in an Input saves its lines joined; use Textarea instead. [src/components/ui.tsx]",
+    "Height is managed by the useAutoGrowTextarea hook, so the manual resize handle is off (resize-none). [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a native <textarea>; no ARIA attributes are added."
+  ],
+  "related": [
+    "input"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "name": "DropdownMenu",
+  "slug": "dropdown-menu",
+  "category": "Overlays",
+  "import": "src/components/ui/dropdown-menu",
+  "sources": [
+    "src/components/ui/dropdown-menu.tsx"
+  ],
+  "symbol": "DropdownMenu",
+  "summary": "Radix DropdownMenu themed to this repo's tokens, with touch-aware open handling, an inline submenu on touch, a dimmed offline row and segment and tile radio rows. Content portals into the owning pane's overlay root.",
+  "props": [
+    {
+      "name": "DropdownMenu.guideScope",
+      "type": "GuideRevealScopeId",
+      "default": "undefined",
+      "description": "The compiled reveal scope this menu is (menu:<trigger location id>). It reports open or closed to a running guide. Reporting only."
+    },
+    {
+      "name": "DropdownMenu.guideProbe",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether a guide's ui.find probe may open this menu. Left unset, it may exactly when the menu is uncontrolled with no onOpenChange."
+    },
+    {
+      "name": "DropdownMenu.modal",
+      "type": "boolean",
+      "default": "!isTouch",
+      "description": "Non-modal by default on touch devices; an explicit modal prop wins on every device."
+    },
+    {
+      "name": "DropdownMenu.open / defaultOpen / onOpenChange",
+      "type": "Radix Root props",
+      "default": "",
+      "description": "Controlled and uncontrolled usage both work; closing fires onOpenChange(false)."
+    },
+    {
+      "name": "DropdownMenuSub.inline",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Render inline beneath the trigger, as on a touch device, even with a fine pointer."
+    },
+    {
+      "name": "DropdownMenuContent.sideOffset",
+      "type": "number",
+      "default": "4",
+      "description": ""
+    },
+    {
+      "name": "DropdownMenuItem.inset",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Adds pl-8."
+    },
+    {
+      "name": "DropdownMenuItem.offline",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Dims a row whose action needs a live gateway with text-muted opacity-40, composed after className."
+    },
+    {
+      "name": "DropdownMenuRadioItem.tile",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "One cell of an option grid: content centred, no row padding, checked cell filled in the accent tint."
+    },
+    {
+      "name": "DropdownMenuRadioItem.segment",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "One segment of a DropdownMenuRadioSegments track."
+    },
+    {
+      "name": "DropdownMenuRadioItem.offline",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Same dim as the item."
+    },
+    {
+      "name": "DropdownMenuLabel.inset / DropdownMenuSubTrigger.inset",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Adds pl-8."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged with cn on Content, Item, RadioItem, RadioSegments, Separator, Label, SubTrigger and SubContent."
+    }
+  ],
+  "variants": [
+    {
+      "name": "Item",
+      "description": "Default row; inset and offline modify it."
+    },
+    {
+      "name": "RadioItem",
+      "description": "Default row, tile, or segment."
+    },
+    {
+      "name": "RadioSegments",
+      "description": "An inline-flex bordered track holding segment radio items; data-stacked makes it full-width rows."
+    }
+  ],
+  "states": [
+    "open",
+    "focus",
+    "disabled",
+    "offline",
+    "checked",
+    "sub trigger open"
+  ],
+  "rules": [
+    "Non-modal by default on touch devices: a modal Radix menu sets pointer-events none on the body, so the first tap outside would only close the menu. [src/components/ui/dropdown-menu.tsx]",
+    "A touch or pen press opens the menu on the tap's click, not on pointerdown, so a scroll that starts on a row's button does not open it. [src/components/ui/dropdown-menu.tsx]",
+    "An open modal menu closes when a file drag from outside the page enters the window. [src/components/ui/dropdown-menu.tsx]",
+    "offline is not Radix disabled: an offline row stays focusable and aria-disabled, and only reads as unavailable. Its dim is composed after className so a text-danger row dims with its siblings. [src/components/ui/dropdown-menu.tsx]",
+    "A menu that stands in for mutually exclusive destinations must use RadioItem, because screen readers announce menuitemradio as checked or unchecked. [src/components/ui/dropdown-menu.tsx]",
+    "Radio segments stay on one line; where that does not fit, the caller sets data-stacked. [src/components/ui/dropdown-menu.tsx]",
+    "The content has entry animation only: an exit animation would make a re-click on the trigger a no-op for its duration. [src/components/ui/dropdown-menu.tsx]",
+    "Max height follows --radix-dropdown-menu-content-available-height and scrolls, so a tall menu stays reachable on a short viewport. [src/components/ui/dropdown-menu.tsx]",
+    "On touch (or with inline), a submenu renders inline beneath its trigger. [src/components/ui/dropdown-menu.tsx]",
+    "This file defines no checkbox item and no shortcut component, so neither is shown. [src/components/ui/dropdown-menu.tsx]"
+  ],
+  "accessibility": [
+    "Radix supplies role=\"menu\", role=\"menuitem\", role=\"menuitemradio\" with aria-checked, role=\"separator\" and role=\"group\", plus data-state, data-side, data-align and data-orientation.",
+    "A click that belongs to no pointer gesture (screen reader activation, scripted click) toggles the menu, except on a trigger with aria-disabled=\"true\".",
+    "Offline rows stay focusable and aria-disabled so a screen-reader user learns they exist.",
+    "Focus returns to the trigger on close, without painting the keyboard ring after a pointer pick."
+  ],
+  "related": [
+    "context-menu",
+    "popover",
+    "select"
+  ]
+}

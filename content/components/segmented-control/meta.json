@@ -1,0 +1,119 @@
+{
+  "name": "SegmentedControl",
+  "slug": "segmented-control",
+  "category": "Forms",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/SegmentedControl.tsx",
+    "src/stories/SegmentedControl.stories.tsx"
+  ],
+  "symbol": "SegmentedControl",
+  "story": "src/stories/SegmentedControl.stories.tsx",
+  "summary": "A radio group drawn as one pill row: a filter over one view (which subset am I looking at), not navigation. Controlled by `value` and `onChange`. It collapses from full labels to icons to a dropdown as its parent narrows.",
+  "props": [
+    {
+      "name": "segments",
+      "type": "Segment<T>[]",
+      "default": "",
+      "description": "Required. Each segment has key, label, and optional icon, count, tooltip, disabled and data-ui-location."
+    },
+    {
+      "name": "value",
+      "type": "T extends string",
+      "default": "",
+      "description": "Required. The key of the selected segment."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: T) => void",
+      "default": "",
+      "description": "Required."
+    },
+    {
+      "name": "layoutId",
+      "type": "string",
+      "default": "'segment'",
+      "description": "Prefix of the shared-layout id of the sliding selection pill."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "aria-label of the radio group."
+    },
+    {
+      "name": "ariaDescribedBy",
+      "type": "string",
+      "default": "undefined",
+      "description": "aria-describedby of the radio group; also set on each disabled radio, so the reason is announced when it is focused."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean | 'hug'",
+      "default": "false",
+      "description": "Allow full labels to wrap rather than hiding them. `true` stretches the group to its container and grows every segment to fill each row. `'hug'` keeps each segment its content width and the group no wider than its segments."
+    },
+    {
+      "name": "collapse",
+      "type": "boolean",
+      "default": "true",
+      "description": "Responsive collapsing (full, compact, dropdown), measured against the PARENT element. Pass false when the parent hugs its content, and inside a `.card-glow` Card."
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pin the control to its icon-only form: every segment keeps its icon, only the selected one keeps its label. Wins over `collapse`."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hide every segment label, the selected one included. Each label moves to aria-label and title."
+    }
+  ],
+  "variants": [
+    {
+      "name": "full",
+      "description": "Every segment shows its label."
+    },
+    {
+      "name": "compact",
+      "description": "Unselected segments show only their icon."
+    },
+    {
+      "name": "icon-only",
+      "description": "No labels; names live in aria-label and title."
+    },
+    {
+      "name": "dropdown",
+      "description": "A single toggle button that opens the radiogroup beneath it."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled"
+  ],
+  "rules": [
+    "Collapse widths: about 80px per tab for full, 44px per tab for compact, and the dropdown below that. [src/components/SegmentedControl.tsx]",
+    "Pass `collapse={false}` when the parent hugs its content (`shrink-0`, `inline-flex`, a table cell): the measurement is circular and the control would collapse to the dropdown for no reason. [src/components/SegmentedControl.tsx]",
+    "A disabled segment is rendered but refuses selection: showing it greyed says \"planned\", omitting it says \"does not exist\". [src/components/SegmentedControl.tsx]",
+    "The selected pill stays on a disabled segment, so a group greyed out by a pending save still shows which option is in force. [src/components/SegmentedControl.tsx]",
+    "Arrow, Home and End keys move focus only; Space or Enter commits, so keyboard traversal never persists an option the user only passed over. [src/components/SegmentedControl.tsx]",
+    "The button carries no z-index, so the pill and every label share the group's stacking context, which `isolate` bounds. [src/components/SegmentedControl.tsx]"
+  ],
+  "accessibility": [
+    "The group is role=\"radiogroup\" with aria-label and aria-describedby; each segment is a <button role=\"radio\"> with aria-checked.",
+    "Roving tabindex: only the selected segment (or the first enabled one) has tabindex 0.",
+    "ArrowLeft/Up, ArrowRight/Down, Home and End move focus between enabled segments and wrap around.",
+    "A segment without a visible label gets an aria-label, because the title tooltip never appears on touch.",
+    "A disabled segment uses aria-disabled rather than the disabled attribute, so its explanation stays available; it is skipped by arrow-key navigation.",
+    "In dropdown mode the toggle has aria-expanded; Escape closes the list and returns focus to the toggle."
+  ],
+  "related": [
+    "toggle",
+    "select"
+  ]
+}

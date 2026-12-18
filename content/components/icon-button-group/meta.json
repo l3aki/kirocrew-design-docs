@@ -1,0 +1,56 @@
+{
+  "name": "IconButtonGroup",
+  "slug": "icon-button-group",
+  "category": "Buttons",
+  "import": "src/components/ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "IconButtonGroup",
+  "summary": "The bordered bg-card capsule that holds small square IconButtons, used in chat session rows, the widget header and other row or card affordances.",
+  "props": [
+    {
+      "name": "reveal",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Fades the capsule in on the parent's hover or focus-within. The parent element must carry the `group` class."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the defaults with twMerge."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "",
+      "description": "Required."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Always visible."
+    },
+    {
+      "name": "reveal",
+      "description": "opacity-0 until group-hover, group-focus-within or focus-within; always visible under @media(hover:none)."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-within"
+  ],
+  "rules": [
+    "With `reveal`, the parent element must carry the `group` class. [src/components/ui.tsx]",
+    "Under `@media(hover:none)` (touch) the revealed capsule stays visible. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a plain <div> with no role or ARIA attributes; each child IconButton carries its own aria-label."
+  ],
+  "related": [
+    "icon-button"
+  ]
+}

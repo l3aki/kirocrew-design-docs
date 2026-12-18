@@ -1,0 +1,99 @@
+{
+  "name": "Select",
+  "slug": "select",
+  "category": "Forms",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/kirocrew-ui/Select.tsx",
+    "src/components/ui/select.tsx"
+  ],
+  "symbol": "Select",
+  "summary": "A themed inline dropdown for apps: the host's own select, so it matches every dashboard dropdown and renders the native list on touch devices. A deliberate subset of the host's internal select props.",
+  "props": [
+    {
+      "name": "options",
+      "type": "string[]",
+      "default": "",
+      "description": "Option values, in display order."
+    },
+    {
+      "name": "optionLabels",
+      "type": "string[]",
+      "default": "undefined",
+      "description": "Display labels in option order; an option without one shows its value."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "A selectable top row that sets `''`, shown in the trigger while the value is `''`."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "undefined",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined",
+      "description": "Full trigger text for a control whose visible label may be cut off."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Extra classes for the trigger, merged after the defaults."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "Full-width trigger (w-full) with a chevron; the popup is exactly the trigger width."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "open"
+  ],
+  "rules": [
+    "The props are a deliberate subset: the icon, badge, action-row and guide-marker props are host plumbing whose shapes are not frozen, and every prop published here is a contract an installed app's bundle can depend on. [src/kirocrew-ui/Select.tsx]",
+    "In popper mode the panel is exactly the trigger's width, with no `min-w`; a caller whose rows need more room widens the trigger. [src/components/ui/select.tsx]",
+    "The popup has an entry animation only: an exit animation would make a re-click on the trigger a no-op for its whole duration. [src/components/ui/select.tsx]",
+    "The selected item uses the accent treatment (accent-subtle wash, accent text, semibold) with a check on the right. [src/components/ui/select.tsx]",
+    "Never use a native <select>: its popup is drawn by the OS and ignores every theme token. [docs/frontend-conventions.md]",
+    "SimpleSelect routes to a native select on a coarse pointer, because iOS Safari does not reliably scroll the Radix popup; no call site makes this choice. [docs/page-layout.md]"
+  ],
+  "accessibility": [
+    "The trigger is a <button>, not a <select>, so an external <label htmlFor> does not name it: pass `aria-label`. [docs/page-layout.md]",
+    "The chevron, the scroll buttons and the check are aria-hidden.",
+    "Escape dismisses only the select: the keydown does not propagate to a hosting surface such as a modal.",
+    "Focus returns to the trigger on close; after a pointer pick the keyboard focus cue is not painted."
+  ],
+  "related": [
+    "segmented-control",
+    "input"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "name": "ErrorNotice",
+  "slug": "error-notice",
+  "category": "Feedback",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ErrorNotice.tsx",
+    "src/styles/design-tokens.css"
+  ],
+  "symbol": "ErrorNotice",
+  "summary": "The shared error surface: renders an error and can offer to hand it to the agent. Two layouts (block banner, inline text) and three levels of loudness chosen by what the failure costs.",
+  "props": [
+    {
+      "name": "message",
+      "type": "string | null",
+      "default": "undefined",
+      "description": "Human error text. Falsy renders nothing, so no && guard is needed."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined",
+      "description": "Optional bold lead, kept separate from message because message is the error-journal lookup key."
+    },
+    {
+      "name": "variant",
+      "type": "'block' | 'inline'",
+      "default": "'block'",
+      "description": "block is the boxed banner; inline is compact text for an existing flex row. A layout choice only."
+    },
+    {
+      "name": "impact",
+      "type": "'blocking' | 'partial' | 'minor'",
+      "default": "'blocking'",
+      "description": "blocking: red, role=\"alert\". partial: amber, role=\"status\". minor: grey line, role=\"status\". The default is the loud one so a missing prop never hides a real failure."
+    },
+    {
+      "name": "nested",
+      "type": "boolean",
+      "default": "false",
+      "description": "The notice sits in a host that already frames it: it draws no box, only a thin rule above. Block variant only."
+    },
+    {
+      "name": "actions",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "The host's own <button> elements, as direct children, rendered before the hand-off. Block variant only."
+    },
+    {
+      "name": "askAgent",
+      "type": "boolean",
+      "default": "false",
+      "description": "Opt in to the agent hand-off. Off by default so forgetting the prop means no button rather than silent data loss."
+    },
+    {
+      "name": "askAgentLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "Scoped hand-off label when several notices coexist."
+    },
+    {
+      "name": "askAgentPrompt",
+      "type": "string",
+      "default": "undefined",
+      "description": "The draft the hand-off stages, in place of the error report."
+    },
+    {
+      "name": "handoffHint",
+      "type": "string",
+      "default": "undefined",
+      "description": "A muted line shown in place of the hand-off while askAgent is off."
+    },
+    {
+      "name": "noHandoffReason",
+      "type": "string",
+      "default": "undefined",
+      "description": "A sentence for the reviewer, never rendered. Cannot be combined with askAgent, askAgentLabel, onHandoff and related props."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Renders a dismiss control."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "default": "undefined",
+      "description": "Accessible name and tooltip of the dismiss control."
+    },
+    {
+      "name": "dismissLabelVisible",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows dismissLabel as visible text beside the icon; in the block variant the control ends the action row."
+    },
+    {
+      "name": "actionPlacement",
+      "type": "'beside' | 'below' | 'below-on-phone'",
+      "default": "'beside'",
+      "description": "Inline variant only."
+    },
+    {
+      "name": "messagePlacement",
+      "type": "'beside' | 'below'",
+      "default": "'beside'",
+      "description": "Inline variant only; needs a title."
+    },
+    {
+      "name": "scrollMessage",
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets the message scroll inside a height-constrained block notice while the action row stays visible."
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Rendered inside the banner under the message. Block variant only."
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": "true",
+      "description": "Off when the host row already shows a status icon."
+    },
+    {
+      "name": "announce",
+      "type": "boolean",
+      "default": "true",
+      "description": "Off drops the role when a shared live region already announces the text."
+    },
+    {
+      "name": "report",
+      "type": "ErrorReport",
+      "default": "undefined",
+      "description": "Structured report; otherwise looked up by message."
+    },
+    {
+      "name": "id, testId, className, messageClassName, messageTooltip, messageRef",
+      "type": "misc",
+      "default": "",
+      "description": "DOM id, data-testid on the root, root classes, classes / native title / ref for the message span."
+    },
+    {
+      "name": "onHandoff, onStage, gate",
+      "type": "function",
+      "default": "undefined",
+      "description": "Forwarded to the hand-off button."
+    }
+  ],
+  "variants": [
+    {
+      "name": "block / blocking",
+      "description": "rounded-lg border border-danger/40 bg-danger-subtle, circle-alert icon."
+    },
+    {
+      "name": "block / partial",
+      "description": "rounded-lg border border-warn/40 bg-warn-subtle, triangle-alert icon."
+    },
+    {
+      "name": "block / minor",
+      "description": "No box; text-[12.5px], info icon, text-muted."
+    },
+    {
+      "name": "block / nested",
+      "description": "border-t rule and pt-2 in the level's nested colours."
+    },
+    {
+      "name": "inline",
+      "description": "inline-flex text-[12px] run for an existing flex row."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "rules": [
+    "The default impact is the loud one, so a missing prop never hides a real failure; a pressed action's failure is always blocking. [src/components/ErrorNotice.tsx]",
+    "askAgent defaults to false and the direction is the safety property: the hand-off navigates to the chat, destroying local state, and a save banner shows precisely because the value was not persisted. Set it only where there is nothing to lose, and leave it off next to any editable field whose contents are not yet saved. [src/components/ErrorNotice.tsx]",
+    "Where the agent the hand-off would open cannot run, pass noHandoffReason instead; it does not typecheck together with askAgent, askAgentLabel or onHandoff. [src/components/ErrorNotice.tsx]",
+    "When the gateway cannot be reached and the message is that failure, the notice renders only a muted waiting line (data-testid=\"transport-wait\"), because the ConnectionBanner says it once for every panel; the hand-off is also hidden while the outage hides it. [src/components/ErrorNotice.tsx]",
+    "Pass the same string the call site already had: structured context (endpoint, status, code) is recovered from the error journal by message, so no call site threads an error object. [src/components/ErrorNotice.tsx]",
+    "dismissLabel exists for a notice whose dismissal is remembered, so the promise is readable before the click; the control only ever removes the notice. [src/components/ErrorNotice.tsx]",
+    "Host buttons in the action row look like real buttons at every level; they are scoped to direct <button> children, so \"Ask the agent\" (wrapped in a span) stays a link. [src/components/ErrorNotice.tsx]",
+    "A nested minor message reads in text-text-strong because grey falls below 4.5:1 on a host's warn tint in some light palettes. [src/components/ErrorNotice.tsx]",
+    "The hand-off button (AskAgentButton) and the dismiss and hand-off wording (i18n keys) are not in the vendored source, so the specimen draws the hand-off as a bare button in its real wrapper span and uses plain readings of the keys. [src/components/ErrorNotice.tsx]"
+  ],
+  "accessibility": [
+    "blocking sets role=\"alert\"; partial and minor set role=\"status\"; announce={false} sets no role.",
+    "The level icon is aria-hidden.",
+    "The dismiss control is a type=\"button\" with aria-label and title set to the same name.",
+    "The id prop lets a control, including the Radix menu hand-off (ErrorNoticeMenuItem), describe itself with the alert through aria-describedby.",
+    "The action row buttons have a focus-visible outline in the notice ring colour."
+  ],
+  "related": [
+    "btn",
+    "info-tip"
+  ]
+}

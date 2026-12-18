@@ -1,0 +1,78 @@
+{
+  "name": "Skeleton",
+  "slug": "skeleton",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Skeleton",
+  "summary": "The shared loading placeholder: a pulsing rounded box sized by className, plus ready-made shapes (ContentSkeleton, form rows, FormSkeleton) composed from it.",
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Size and shape of the box. Merged after bg-bg-hover animate-pulse rounded-md with twMerge, so a passed rounded-* replaces rounded-md."
+    },
+    {
+      "name": "...props",
+      "type": "React.ComponentProps<'div'>",
+      "default": "",
+      "description": "Every native div attribute, such as style."
+    },
+    {
+      "name": "rows (ContentSkeleton)",
+      "type": "number",
+      "default": "5",
+      "description": "Number of icon-and-bar rows."
+    },
+    {
+      "name": "rows (FormSkeleton)",
+      "type": "SkeletonRowKind[] ('toggle' | 'field' | 'info')",
+      "default": "",
+      "description": "Row spec, for example ['toggle','field','field','info']. Any kind other than toggle and info renders a field row."
+    }
+  ],
+  "variants": [
+    {
+      "name": "Skeleton",
+      "description": "One box. data-slot=\"skeleton\"."
+    },
+    {
+      "name": "ContentSkeleton",
+      "description": "A title bar, a subtitle bar and rows of a small square plus a bar."
+    },
+    {
+      "name": "SkeletonToggleRow",
+      "description": "Label block on the left, toggle pill (h-5 w-9 rounded-full) on the right."
+    },
+    {
+      "name": "SkeletonField",
+      "description": "A small label box above a full-width h-9 control box."
+    },
+    {
+      "name": "SkeletonInfoRow",
+      "description": "Label box on the left, short value box on the right."
+    },
+    {
+      "name": "FormSkeleton",
+      "description": "Composes the three row shapes from a rows spec."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "Mirrors shadcn's Skeleton: a pulsing rounded box you size via className; shadcn uses bg-accent, this app maps that neutral to its --bg-hover token. [src/components/ui.tsx]",
+    "The form rows compose the shared Skeleton into form-row shapes and are reusable across any form-like view. [src/components/ui.tsx]",
+    "StatCard does not use this component: its loading bar uses the .skeleton class from focus-and-state-cues.css. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Plain divs with data-slot=\"skeleton\"; no role, aria-busy or label is set by the code."
+  ],
+  "related": [
+    "stat-card",
+    "empty-state"
+  ]
+}

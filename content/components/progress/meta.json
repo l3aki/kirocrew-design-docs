@@ -1,0 +1,73 @@
+{
+  "name": "Progress",
+  "slug": "progress",
+  "category": "Navigation and data",
+  "import": "src/components/ui/progress",
+  "sources": [
+    "src/components/ui/progress.tsx"
+  ],
+  "symbol": "Progress",
+  "summary": "shadcn/ui Progress over Radix Progress: a 4px track with an accent fill that slides by translateX. With no value it shows an indeterminate sweeping segment.",
+  "props": [
+    {
+      "name": "value",
+      "type": "number | null",
+      "default": "undefined",
+      "description": "The percentage, 0 to 100. null or omitted is the indeterminate state."
+    },
+    {
+      "name": "sweep",
+      "type": "boolean",
+      "default": "true",
+      "description": "false holds the indeterminate bar at its empty track: the segment is not drawn (hidden)."
+    },
+    {
+      "name": "glide",
+      "type": "boolean",
+      "default": "false",
+      "description": "Moves the fill to each new value over 1 s, linear (duration-1000 ease-linear), instead of duration-200."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after the track defaults with cn."
+    },
+    {
+      "name": "...props",
+      "type": "Radix Progress.Root props",
+      "default": "",
+      "description": "Forwarded to Radix."
+    }
+  ],
+  "variants": [
+    {
+      "name": "determinate",
+      "description": "Indicator is h-full bg-accent, moved by translateX(-(100 - value)%)."
+    },
+    {
+      "name": "indeterminate",
+      "description": "w-1/4 progress-indeterminate sweeping segment."
+    }
+  ],
+  "states": [
+    "loading",
+    "complete",
+    "indeterminate",
+    "motion-reduce"
+  ],
+  "rules": [
+    "Pass value={null} (or omit it) for the indeterminate state: a filled-from-left bar with no real value reads as progress and then jumps when the first measurement arrives. [src/components/ui/progress.tsx]",
+    "The indeterminate segment uses a plain conditional class, not a data-[state=...] variant, because progress-indeterminate is a hand-written CSS class and Tailwind variants would compile to nothing. [src/components/ui/progress.tsx]",
+    "Under reduced motion the sweep does not run; the segment becomes a row of dashes along the track so it does not read as a fill. [src/components/ui/progress.tsx]",
+    "glide has no effect under reduced motion, as for the default. [src/components/ui/progress.tsx]"
+  ],
+  "accessibility": [
+    "Radix sets role=\"progressbar\", aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext, and data-state of loading, complete or indeterminate.",
+    "Indeterminate drops aria-valuenow."
+  ],
+  "related": [
+    "skeleton",
+    "slider"
+  ]
+}

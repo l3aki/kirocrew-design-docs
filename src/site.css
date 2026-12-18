@@ -1,0 +1,13 @@
+/* The site is styled by the KiroCrew app's own stylesheet (vendored), plus the few rules below. */
+@import "../vendor/kirocrew/website/src/index.css";
+
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { min-height: 100vh; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸'; display: inline-block; width: 1em; }
+details[open] > summary::before { content: '▾'; }
+a[data-toc].is-active { color: var(--text-strong); }
+#search-results a[aria-selected="true"] { background: var(--bg-hover); }

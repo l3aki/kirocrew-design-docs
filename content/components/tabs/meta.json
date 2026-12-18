@@ -1,0 +1,101 @@
+{
+  "name": "Tabs",
+  "slug": "tabs",
+  "category": "Navigation and data",
+  "import": "src/components/ui/tabs",
+  "sources": [
+    "src/components/ui/tabs.tsx",
+    "src/components/ui/tabsPill.ts"
+  ],
+  "symbol": "Tabs",
+  "summary": "Radix Tabs themed to match SegmentedControl: a recessed pill track with a sliding indicator, or an underline rail. Tabs is navigation between panels, with the WAI-ARIA tabs contract; SegmentedControl is a filter over one view.",
+  "props": [
+    {
+      "name": "layoutId",
+      "type": "string",
+      "default": "'tabs-indicator'",
+      "description": "Distinguishes this rail's sliding indicator from another rail's on the same page."
+    },
+    {
+      "name": "guideProbe",
+      "type": "'local'",
+      "default": "undefined",
+      "description": "The selected tab lives in component state only, so a guide's probe may select another tab to look inside. Left unset, the probe never touches the rail."
+    },
+    {
+      "name": "variant",
+      "type": "'pill' | 'underline'",
+      "default": "'pill'",
+      "description": "underline: page sections on a rule, the selected one marked by an accent bar."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "Radix Root props",
+      "default": "",
+      "description": "Controlled or uncontrolled; the wrapper mirrors the value so the indicator works for both."
+    },
+    {
+      "name": "TabsTrigger.value",
+      "type": "string",
+      "default": "",
+      "description": ""
+    },
+    {
+      "name": "TabsContent.guideScope",
+      "type": "GuideRevealScopeId",
+      "default": "undefined",
+      "description": "The compiled reveal scope this panel is (tab:<trigger location id>); reports selected or not to a running guide."
+    },
+    {
+      "name": "TabsCount.value",
+      "type": "number",
+      "default": "undefined",
+      "description": "Trailing count. Zero and absent render nothing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged last with cn on TabsList, TabsTrigger and TabsContent."
+    }
+  ],
+  "variants": [
+    {
+      "name": "pill",
+      "description": "A recessed track (rounded-lg, bg-bg-elevated, p-0.5) with a bordered bg-card indicator behind the active label, which takes text-accent."
+    },
+    {
+      "name": "underline",
+      "description": "A flex row on a border-b rule; the active tab is font-medium text-text with a 2px accent bar."
+    }
+  ],
+  "states": [
+    "active",
+    "inactive",
+    "hover",
+    "focus-visible",
+    "aria-disabled"
+  ],
+  "rules": [
+    "Tabs is NAVIGATION between panels; SegmentedControl is a FILTER over one view. [src/components/ui/tabs.tsx]",
+    "TabsTrigger emits aria-controls unconditionally, so a TabsList without a matching TabsContent points at nothing. A body that is one shared subtree belongs on Tablist.tsx instead. [src/components/ui/tabs.tsx]",
+    "Two rails on one page need different layoutIds, or their indicators animate into each other. [src/components/ui/tabs.tsx]",
+    "The indicator is an absolutely-positioned element the active trigger mounts, not a data-[state=active] background, because a background cannot animate between two DOM nodes. [src/components/ui/tabs.tsx]",
+    "A disabled tab stays focusable, so use aria-disabled from the caller, not the disabled prop. [src/components/ui/tabs.tsx]",
+    "Focus uses .focus-ring, not the global :focus-visible outline, whose 2px offset would straddle the track's border. [src/components/ui/tabsPill.ts]",
+    "The track is flex w-fit, not inline-flex, so the i18n render scanner grades each tab on its own. [src/components/ui/tabsPill.ts]",
+    "The track scrolls (max-w-full overflow-x-auto) so every tab stays reachable in a narrow pane. [src/components/ui/tabsPill.ts]",
+    "The track owns one stacking context (isolate) so every indicator at -z-10 stays behind every label. [src/components/ui/tabsPill.ts]",
+    "A page's rail sits in a row of mb-4 border-b border-border pb-3 (TABS_RAIL_ROW_CLASS), so the rule tells navigation from a filter. [src/components/ui/tabsPill.ts]",
+    "Under reduced motion the indicator is a plain span with no shared-layout projection. [src/components/ui/tabs.tsx]"
+  ],
+  "accessibility": [
+    "Radix supplies role=\"tablist\", role=\"tab\", aria-selected, aria-controls and aria-labelledby between a trigger and its panel, roving tabindex, arrow keys, Home and End.",
+    "The panel has tabindex 0 so the rail's one tab stop leads into it, with focus-visible:outline-hidden to avoid ringing the page body.",
+    "The indicator span is aria-hidden=\"true\".",
+    "The count renders inside the trigger, so it joins the tab's accessible name."
+  ],
+  "related": [
+    "segmented-control"
+  ]
+}

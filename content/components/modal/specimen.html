@@ -1,0 +1,62 @@
+<figure data-label="Header, body and footer" data-frame="contain">
+<div aria-hidden="true" style="height:300px"></div>
+<div data-testid="modal-backdrop" class="fixed inset-0 bg-bg/60 backdrop-blur-md z-[100]" style="opacity: 1;"></div>
+<div class="fixed inset-0 z-[101] flex items-center justify-center p-safe-or-8 pointer-events-none">
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-a-title" tabindex="-1" class="bg-card border border-border rounded-xl shadow-2xl w-full flex flex-col pointer-events-auto overflow-hidden outline-hidden" style="max-width: 480px; max-height: 90vh;">
+    <div class="flex items-center justify-between gap-3 px-5 min-h-12 py-2 shrink-0 border-b border-border">
+      <span id="modal-a-title" class="text-base font-semibold text-text-strong truncate">Example settings</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button aria-label="Close" class="p-1.5 rounded-md text-muted hover:text-text hover:bg-bg-hover transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted disabled:hover:bg-transparent"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+      </div>
+    </div>
+    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-4"><p>Body content scrolls inside the panel when it grows past 90vh.</p></div>
+    <div class="shrink-0 px-5 py-3 border-t border-border flex items-center justify-end gap-2"><button class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed border-border bg-transparent text-text hover:border-border-strong hover:bg-bg-hover disabled:opacity-30">Cancel</button><button class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed busy-cue-primary bg-accent text-accent-fg border-accent hover:bg-accent-hover hover:shadow-[0_0_12px_var(--accent-glow)] disabled:bg-bg-hover disabled:text-muted disabled:border-transparent disabled:shadow-none disabled:opacity-60">Save</button></div>
+  </div>
+</div>
+</figure>
+<figure data-label="Header actions" data-note="headerActions, no footer" data-frame="contain">
+<div aria-hidden="true" style="height:300px"></div>
+<div data-testid="modal-backdrop" class="fixed inset-0 bg-bg/60 backdrop-blur-md z-[100]" style="opacity: 1;"></div>
+<div class="fixed inset-0 z-[101] flex items-center justify-center p-safe-or-8 pointer-events-none">
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-b-title" tabindex="-1" class="bg-card border border-border rounded-xl shadow-2xl w-full flex flex-col pointer-events-auto overflow-hidden outline-hidden" style="max-width: 480px; max-height: 90vh;">
+    <div class="flex items-center justify-between gap-3 px-5 min-h-12 py-2 shrink-0 border-b border-border">
+      <span id="modal-b-title" class="text-base font-semibold text-text-strong truncate">Example details</span>
+      <div class="flex items-center gap-1.5 shrink-0"><button class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed border-border bg-transparent text-text hover:border-border-strong hover:bg-bg-hover disabled:opacity-30">Edit</button>
+        <button aria-label="Close" class="p-1.5 rounded-md text-muted hover:text-text hover:bg-bg-hover transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted disabled:hover:bg-transparent"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+      </div>
+    </div>
+    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-4"><p>Actions passed as headerActions sit before the close button.</p></div>
+  </div>
+</div>
+</figure>
+<figure data-label="Dismissal refused" data-note="dismissDisabled: the close button renders disabled" data-frame="contain">
+<div aria-hidden="true" style="height:300px"></div>
+<div data-testid="modal-backdrop" class="fixed inset-0 bg-bg/60 backdrop-blur-md z-[100]" style="opacity: 1;"></div>
+<div class="fixed inset-0 z-[101] flex items-center justify-center p-safe-or-8 pointer-events-none">
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-c-title" tabindex="-1" class="bg-card border border-border rounded-xl shadow-2xl w-full flex flex-col pointer-events-auto overflow-hidden outline-hidden" style="max-width: 480px; max-height: 90vh;">
+    <div class="flex items-center justify-between gap-3 px-5 min-h-12 py-2 shrink-0 border-b border-border">
+      <span id="modal-c-title" class="text-base font-semibold text-text-strong truncate">Saving</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button aria-label="Close" class="p-1.5 rounded-md text-muted hover:text-text hover:bg-bg-hover transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted disabled:hover:bg-transparent" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+      </div>
+    </div>
+    <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-4"><p>A write the modal owns is in flight.</p></div>
+    <div class="shrink-0 px-5 py-3 border-t border-border flex items-center justify-end gap-2"><button class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed border-border bg-transparent text-text hover:border-border-strong hover:bg-bg-hover disabled:opacity-30" disabled="">Cancel</button></div>
+  </div>
+</div>
+</figure>
+<figure data-label="Footer only" data-note="No children: the body band is skipped" data-frame="contain">
+<div aria-hidden="true" style="height:300px"></div>
+<div data-testid="modal-backdrop" class="fixed inset-0 bg-bg/60 backdrop-blur-md z-[100]" style="opacity: 1;"></div>
+<div class="fixed inset-0 z-[101] flex items-center justify-center p-safe-or-8 pointer-events-none">
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-d-title" tabindex="-1" class="bg-card border border-border rounded-xl shadow-2xl w-full flex flex-col pointer-events-auto overflow-hidden outline-hidden" style="max-width: 480px; max-height: 90vh;">
+    <div class="flex items-center justify-between gap-3 px-5 min-h-12 py-2 shrink-0 border-b border-border">
+      <span id="modal-d-title" class="text-base font-semibold text-text-strong truncate">Delete item?</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button aria-label="Close" class="p-1.5 rounded-md text-muted hover:text-text hover:bg-bg-hover transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted disabled:hover:bg-transparent"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+      </div>
+    </div>
+    <div class="shrink-0 px-5 py-3 border-t border-border flex items-center justify-end gap-2"><button class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed border-border bg-transparent text-text hover:border-border-strong hover:bg-bg-hover disabled:opacity-30">Cancel</button><button class="busy-cue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[13px] cursor-pointer font-body transition-all active:scale-[0.97] active:duration-75 disabled:cursor-not-allowed busy-cue-primary bg-accent text-accent-fg border-accent hover:bg-accent-hover hover:shadow-[0_0_12px_var(--accent-glow)] disabled:bg-bg-hover disabled:text-muted disabled:border-transparent disabled:shadow-none disabled:opacity-60">Delete</button></div>
+  </div>
+</div>
+</figure>

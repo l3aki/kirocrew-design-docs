@@ -1,0 +1,68 @@
+{
+  "name": "PanelSectionHeader",
+  "slug": "panel-section-header",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx",
+    "src/stories/PageHeader.stories.tsx"
+  ],
+  "symbol": "PanelSectionHeader",
+  "story": "src/stories/PageHeader.stories.tsx",
+  "summary": "Header for one counted list group inside a side panel: a sentence-case label, the count as its own token, and a hairline rule filling the remaining width.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "Sentence-case group name."
+    },
+    {
+      "name": "count",
+      "type": "number | string",
+      "default": "undefined",
+      "description": "Rendered as a separate node, so no translated label has to carry (%{count}) punctuation. A string such as a capped 14+ is allowed; 0 is shown."
+    },
+    {
+      "name": "trailing",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Placed after the rule, so a transient indicator cannot push the label or count around."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "Merged after flex items-center gap-2 with twMerge."
+    }
+  ],
+  "variants": [
+    {
+      "name": "label",
+      "description": "Label and rule."
+    },
+    {
+      "name": "with count",
+      "description": "Adds a font-mono tabular-nums count after the label."
+    },
+    {
+      "name": "with trailing",
+      "description": "Adds a node after the rule."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "Shared on purpose: the Files and Artifacts tabs each hand-rolled a header and the two diverged on every axis; new panel sections route through here instead of adding a third idiom. [src/components/ui.tsx]",
+    "Hierarchy comes from weight and size, never from opacity: the idiom this replaced dimmed the label and count to roughly 1.7:1 and 1.9:1, under the 4.5:1 WCAG 1.4.3 asks for text this small. Full text-muted clears it. [src/components/ui.tsx]",
+    "The label is not uppercased: text-transform is a no-op on CJK, so an uppercase micro-header would lose its hierarchy in zh-CN, ja and ko. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Plain div and spans; the code adds no role or aria attributes. The count is a separate span."
+  ],
+  "related": [
+    "page-header",
+    "card-title"
+  ]
+}

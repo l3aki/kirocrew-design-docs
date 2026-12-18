@@ -1,0 +1,63 @@
+{
+  "name": "Card",
+  "slug": "card",
+  "category": "Cards and headers",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Card",
+  "summary": "The bordered surface that groups related content. Framed by default; inside a CardFrameContext of grouped it draws like a Settings group, with its CardTitle as a heading above a plain rounded box.",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Card content. In a grouped frame a leading CardTitle (or a flex items-center header row holding one) and an optional leading p are lifted out of the box."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "''",
+      "description": "Merged after the defaults with twMerge. A caller that sets p-*, px-* or py-* owns that axis and the base inset for it is dropped."
+    },
+    {
+      "name": "...rest",
+      "type": "Omit<React.ComponentPropsWithoutRef<'div'>, 'dangerouslySetInnerHTML'>",
+      "default": "",
+      "description": "Every native div attribute. In a grouped frame style is applied to the box, not to the wrapper."
+    }
+  ],
+  "variants": [
+    {
+      "name": "framed",
+      "description": "Default CardFrameContext value. card-glow border border-border bg-card rounded-lg, with px-2 md:px-5 py-5 inset, mb-4, animate-rise and shadow-sm."
+    },
+    {
+      "name": "grouped",
+      "description": "CardTitle becomes the group heading above the box; the rest sits in one plain rounded-xl box (no glow, no shadow) at max-w-[720px]."
+    },
+    {
+      "name": "grouped-wide",
+      "description": "The same group with no width cap, for a Settings pane whose content is data tables that fill the pane."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "rules": [
+    "The unprefixed inset is the phone one (px-2) and md: widens it to px-5; only the horizontal value changes, so no card changes height. [src/components/ui.tsx]",
+    "A caller that sets padding owns that axis: the base inset for it is dropped rather than merged, because twMerge only collapses classes at the same breakpoint and a bare p-3 would otherwise sit beside md:px-5. [src/components/ui.tsx]",
+    "In a grouped frame a header row is lifted out only when it is a flex items-center line that holds a CardTitle, never a wrapper holding the whole card body. [src/components/ui.tsx]",
+    "In a grouped frame a plain p right under the heading is lifted out as the description only when the box keeps rows of its own (more than two children); a lone paragraph, such as an empty state, stays inside. [src/components/ui.tsx]",
+    "Settings provides the grouped frame around its pane so a panel's cards line up with the grouped SettingsCard rows beside them. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a plain div with no role; the heading is the CardTitle h3."
+  ],
+  "related": [
+    "card-title",
+    "stat-card",
+    "panel-section-header"
+  ]
+}

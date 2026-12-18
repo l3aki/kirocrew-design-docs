@@ -1,0 +1,75 @@
+{
+  "name": "Clickable",
+  "slug": "clickable",
+  "category": "Feedback",
+  "import": "kirocrew-ui",
+  "sources": [
+    "src/components/Clickable.tsx"
+  ],
+  "symbol": "Clickable",
+  "summary": "An accessible clickable div. Use it instead of <div onClick> to satisfy accessibility requirements: it adds role=\"button\", tabIndex and Enter/Space handling.",
+  "props": [
+    {
+      "name": "onClick",
+      "type": "(e?: React.MouseEvent | React.KeyboardEvent) => void",
+      "default": "",
+      "description": "Required. Called on click and on Enter or Space."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "undefined",
+      "description": "tabIndex becomes -1, aria-disabled is set, and neither click nor keys activate it."
+    },
+    {
+      "name": "tabIndex",
+      "type": "number",
+      "default": "0",
+      "description": "Overrides the default of 0 when not disabled."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "undefined",
+      "description": "The only styling: Clickable adds none of its own."
+    },
+    {
+      "name": "onKeyDown",
+      "type": "KeyboardEventHandler<HTMLDivElement>",
+      "default": "undefined",
+      "description": "Runs before the built-in Enter/Space handling."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<React.HTMLAttributes<HTMLDivElement>, 'role' | 'onClick'>",
+      "default": "",
+      "description": "Every native div attribute except role."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "role=\"button\", tabIndex 0."
+    },
+    {
+      "name": "disabled",
+      "description": "tabIndex -1 and aria-disabled=\"true\"."
+    }
+  ],
+  "states": [
+    "default",
+    "disabled"
+  ],
+  "rules": [
+    "Keydown self-activates only when it targets this element, not when it bubbles from a focusable descendant (a nested button, input or textarea); otherwise the container would hijack a nested control's native activation, and preventDefault would swallow typing spaces in a nested input. [src/components/Clickable.tsx]"
+  ],
+  "accessibility": [
+    "role=\"button\" and tabIndex 0 (or -1 when disabled).",
+    "Enter and Space activate it, with preventDefault, only when the key event targets the element itself.",
+    "aria-disabled=\"true\" while disabled; the attribute is omitted otherwise."
+  ],
+  "related": [
+    "btn",
+    "stat-card"
+  ]
+}

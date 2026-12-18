@@ -1,0 +1,42 @@
+{
+  "name": "Checkbox",
+  "slug": "checkbox",
+  "category": "Forms",
+  "import": "src/components/ui",
+  "sources": [
+    "src/components/ui.tsx"
+  ],
+  "symbol": "Checkbox",
+  "summary": "A bare themed checkbox that pairs with a caller-supplied label.",
+  "props": [
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "default": "undefined",
+      "description": "Merged after margin: 0, accentColor: var(--accent) and cursor: pointer."
+    },
+    {
+      "name": "...rest",
+      "type": "React.InputHTMLAttributes<HTMLInputElement>",
+      "default": "",
+      "description": "Every native input attribute. The ref is forwarded to the <input>."
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "description": "A native checkbox with accentColor set to var(--accent)."
+    }
+  ],
+  "states": [],
+  "rules": [
+    "Checkbox from ui.tsx is the control for a boolean box. [docs/frontend-conventions.md]",
+    "It styles through inline style only; no class names are applied. [src/components/ui.tsx]"
+  ],
+  "accessibility": [
+    "Renders a native <input type=\"checkbox\">; the label is supplied by the caller."
+  ],
+  "related": [
+    "toggle"
+  ]
+}

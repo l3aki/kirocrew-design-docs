@@ -1,0 +1,35 @@
+<figure data-label="0%" data-note="value={0}">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%" data-state="loading" data-value="0" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="loading" data-value="0" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-200" style="transform: translateX(-100%);"></div>
+</div>
+</figure>
+<figure data-label="40%" data-note="value={40}">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%" data-state="loading" data-value="40" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="loading" data-value="40" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-200" style="transform: translateX(-60%);"></div>
+</div>
+</figure>
+<figure data-label="75%" data-note="value={75}">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-valuetext="75%" data-state="loading" data-value="75" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="loading" data-value="75" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-200" style="transform: translateX(-25%);"></div>
+</div>
+</figure>
+<figure data-label="Complete" data-note="value={100}: Radix sets data-state="complete".">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%" data-state="complete" data-value="100" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="complete" data-value="100" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-200" style="transform: translateX(-0%);"></div>
+</div>
+</figure>
+<figure data-label="Glide" data-note="glide: duration-1000 ease-linear, for a value that arrives about once a second.">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%" data-state="loading" data-value="60" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="loading" data-value="60" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-1000 ease-linear" style="transform: translateX(-40%);"></div>
+</div>
+</figure>
+<figure data-label="Indeterminate" data-note="value={null}: a sweeping segment (w-1/4 progress-indeterminate), no aria-valuenow.">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" data-state="indeterminate" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="indeterminate" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-200 w-1/4 progress-indeterminate motion-reduce:w-full motion-reduce:bg-transparent motion-reduce:[background-image:repeating-linear-gradient(90deg,var(--accent)_0_6px,transparent_6px_12px)]"></div>
+</div>
+</figure>
+<figure data-label="Indeterminate, sweep off" data-note="sweep={false}: the segment is hidden; a screen reader still finds a progress bar with no value.">
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" data-state="indeterminate" data-max="100" class="relative h-1 w-full overflow-hidden rounded-full bg-border">
+<div data-state="indeterminate" data-max="100" class="h-full bg-accent transition-transform motion-reduce:transition-none duration-200 w-1/4 progress-indeterminate motion-reduce:w-full motion-reduce:bg-transparent motion-reduce:[background-image:repeating-linear-gradient(90deg,var(--accent)_0_6px,transparent_6px_12px)] hidden"></div>
+</div>
+</figure>

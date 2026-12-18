@@ -1,0 +1,9 @@
+<figure data-label="Closed" data-note="Idle: the tip text sits on title, the native fallback.">
+  <button type="button" aria-label="More information" aria-expanded="false" title="Example help text." class="w-4 h-4 rounded-full transition-colors leading-none cursor-pointer flex items-center justify-center shrink-0 text-muted hover:text-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></button>
+</figure>
+<figure data-label="Open glyph" data-note="Open: aria-expanded true, text-text, title emptied, tip attached with aria-describedby.">
+  <button type="button" aria-label="More information" aria-expanded="true" aria-describedby="infotip-example" title="" class="w-4 h-4 rounded-full transition-colors leading-none cursor-pointer flex items-center justify-center shrink-0 text-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></button>
+</figure>
+<figure data-label="Bubble" data-note="In the app the bubble is a portal-rendered fixed element positioned from the glyph; shown static here so it sits in the frame.">
+  <div id="infotip-example" role="tooltip" class="fixed z-[9999] rounded-lg border border-border p-2.5 text-[12px] text-muted leading-relaxed max-w-[300px] max-h-[min(60vh,480px)] overflow-y-auto whitespace-normal" style="position: static; background-color: var(--card); box-shadow: 0 4px 24px rgba(0,0,0,0.5)">Example help text that explains the control it sits beside.</div>
+</figure>
